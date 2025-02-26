@@ -2,7 +2,7 @@
 
 ---
 
-## **8️⃣ XML 처리**
+## **1️⃣ XML 처리**
 Go에서 **XML(eXtensible Markup Language)** 데이터를 다루는 방법을 알아보자.  
 ✅ **`encoding/xml` 패키지를 사용하여 XML 인코딩 및 디코딩을 효과적으로 처리할 수 있다.**  
 

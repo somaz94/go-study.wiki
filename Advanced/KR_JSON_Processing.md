@@ -2,7 +2,7 @@
 
 ---
 
-## **7️⃣ JSON 처리**
+## **1️⃣ JSON 처리**
 Go에서 **JSON(JavaScript Object Notation)** 데이터를 다루는 방법을 알아보자.  
 ✅ **`encoding/json` 패키지를 사용하여 JSON 인코딩 및 디코딩을 쉽게 처리할 수 있다.**  
 
