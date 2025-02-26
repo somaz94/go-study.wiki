@@ -6,7 +6,7 @@ Welcome to the Go Study Wiki. This Wiki serves as a central repository for techn
 
 ## Korean Version (한국어 버전)
 
-- [KR\_VariableConstant](https://github.com/somaz94/go-study/wiki/KR_VariableConstant)
+- [KR\_VariableConstant](https://github.com/somaz94/go-study/wiki/Standard/KR_VariableConstant)
 - [KR\_DataType](https://github.com/somaz94/go-study/wiki/KR_DataType)
 - [KR\_Operator](https://github.com/somaz94/go-study/wiki/KR_Operator)
 - [KR\_ControlStatement](https://github.com/somaz94/go-study/wiki/KR_ControlStatement)
@@ -23,6 +23,8 @@ Welcome to the Go Study Wiki. This Wiki serves as a central repository for techn
 - [KR\_Interface](https://github.com/somaz94/go-study/wiki/KR_Interface)
 - [KR\_Error](https://github.com/somaz94/go-study/wiki/KR_Error)
 - [KR\_DeferPanic](https://github.com/somaz94/go-study/wiki/KR_DeferPanic)
+- [KR\_Goroutine](https://github.com/somaz94/go-study/wiki/KR_Goroutine)
+- [KR\_Channel](https://github.com/somaz94/go-study/wiki/KR_Channel)
 
 <br/>
 
