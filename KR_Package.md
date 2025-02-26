@@ -1,0 +1,341 @@
+### 📌 Go 패키지(Package) 개념 정리
+
+---
+
+## **1️⃣ 패키지(Package)란?**
+Go는 **패키지(Package)를 통해 코드의 모듈화와 재사용성**을 제공한다.  
+✅ **패키지는 관련 기능을 그룹화하고 코드를 구조화하는 방법이다.**  
+
+```go
+// 패키지 선언
+package main
+
+// 표준 라이브러리 패키지 import
+import "fmt"
+
+func main() {
+    fmt.Println("Hello, Go!")
+}
+```
+
+✅ **Tip:**
+- 모든 Go 파일은 반드시 패키지 선언으로 시작해야 함.
+- 같은 디렉토리 내의 모든 Go 파일은 동일한 패키지명을 사용해야 함.
+
+---
+
+## **2️⃣ Main 패키지**
+**main 패키지**는 실행 가능한 프로그램의 진입점을 정의한다.  
+✅ **main 패키지 내의 main() 함수가 프로그램의 시작점(Entry Point)이 된다.**  
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    fmt.Println("프로그램이 시작됩니다.")
+    // 프로그램의 주요 로직
+}
+```
+
+✅ **Tip:**
+- main 패키지가 아닌 패키지는 라이브러리로 사용됨.
+- 실행 파일을 만들려면 반드시 main 패키지와 main() 함수가 필요함.
+- main() 함수는 인자를 받지 않으며 반환값도 없음.
+
+---
+
+## **3️⃣ 패키지 Import**
+다른 패키지의 기능을 사용하기 위해 **import 문**을 사용한다.  
+✅ **여러 패키지를 가져올 때는 괄호를 사용한 그룹 import를 권장한다.**  
+
+```go
+package main
+
+import (
+    "fmt"      // 표준 출력 관련 패키지
+    "strings"  // 문자열 처리 패키지
+    "time"     // 시간 관련 패키지
+)
+
+func main() {
+    fmt.Println("현재 시간:", time.Now())
+    fmt.Println("대문자 변환:", strings.ToUpper("hello"))
+}
+```
+
+✅ **Tip:**
+- Go 컴파일러는 GOROOT와 GOPATH 환경변수를 검색하여 패키지를 찾음.
+- 표준 패키지는 GOROOT에서, 사용자/외부 패키지는 GOPATH에서 찾음.
+- 사용하지 않는 패키지를 import하면 컴파일 에러 발생.
+
+---
+
+## **4️⃣ 패키지 Scope**
+Go에서는 **식별자(함수, 변수, 상수, 타입 등)의 첫 글자 대소문자**로 접근 범위를 결정한다.  
+✅ **대문자로 시작하면 외부에서 접근 가능(Public), 소문자로 시작하면 패키지 내부에서만 접근 가능(Private).**  
+
+```go
+package calculator
+
+// Add - 외부에서 접근 가능한 함수 (Public)
+func Add(a, b int) int {
+    return a + b
+}
+
+// subtract - 패키지 내부에서만 접근 가능한 함수 (Private)
+func subtract(a, b int) int {
+    return a - b
+}
+```
+
+✅ **Tip:**
+- 대문자로 시작하는 식별자는 다른 패키지에서 import 후 사용 가능.
+- 소문자로 시작하는 식별자는 같은 패키지 내에서만 사용 가능.
+- 이 규칙은 함수, 변수, 상수, 구조체, 인터페이스 등 모든 식별자에 적용됨.
+
+---
+
+## **5️⃣ 패키지 init 함수와 alias**
+패키지는 **init() 함수**를 통해 초기화 작업을 수행할 수 있다.  
+✅ **init() 함수는 패키지가 로드될 때 자동으로 호출되며, 여러 개 정의할 수 있다.**  
+
+```go
+package database
+
+import "fmt"
+
+var db map[string]string
+
+// 패키지 로드 시 자동으로 호출됨
+func init() {
+    fmt.Println("데이터베이스 초기화 중...")
+    db = make(map[string]string)
+    db["admin"] = "admin123"
+}
+
+// GetUser - 사용자 정보 조회
+func GetUser(username string) string {
+    return db[username]
+}
+```
+
+### **🔹 패키지 alias 사용**
+동일한 이름의 패키지를 구분하거나, 패키지 이름을 간결하게 사용하기 위해 alias를 지정할 수 있다.
+
+```go
+package main
+
+import (
+    "fmt"
+    mssql "github.com/denisenkom/go-mssqldb"
+    mysql "github.com/go-sql-driver/mysql"
+    _ "image/png" // init() 함수만 호출하기 위한 import
+)
+
+func main() {
+    // 각 데이터베이스 드라이버 사용
+    mysqlDB := mysql.Open("connection-string")
+    mssqlDB := mssql.Open("connection-string")
+    
+    fmt.Println(mysqlDB, mssqlDB)
+}
+```
+
+✅ **Tip:**
+- init() 함수는 main() 함수보다 먼저 실행됨.
+- 여러 패키지의 init() 함수는 import 순서대로 실행됨.
+- _ (밑줄) alias를 사용하면 패키지의 init() 함수만 실행하고 식별자는 사용하지 않음.
+- 패키지 alias를 사용하면 이름 충돌을 방지하고 코드를 더 읽기 쉽게 만들 수 있음.
+
+---
+
+## **6️⃣ 사용자 정의 패키지 생성**
+개발자는 **사용자 정의 패키지**를 만들어 코드를 모듈화하고 재사용할 수 있다.  
+✅ **일반적으로 하나의 디렉토리에 같은 패키지명을 가진 여러 .go 파일로 구성된다.**  
+
+### **🔹 패키지 구조 예시**
+```
+myproject/
+├── go.mod
+├── main.go
+└── utils/
+    ├── math.go
+    └── string.go
+```
+
+### **🔹 패키지 파일 예시**
+```go
+// utils/math.go
+package utils
+
+// 최대값 찾기 (외부에서 호출 가능)
+func Max(a, b int) int {
+    if a > b {
+        return a
+    }
+    return b
+}
+
+// 내부 헬퍼 함수 (패키지 내부에서만 사용)
+func isPositive(n int) bool {
+    return n > 0
+}
+```
+
+```go
+// utils/string.go (같은 패키지)
+package utils
+
+// 문자열 반복 함수
+func Repeat(s string, count int) string {
+    result := ""
+    for i := 0; i < count; i++ {
+        result += s
+    }
+    return result
+}
+```
+
+### **🔹 메인 프로그램에서 사용**
+```go
+// main.go
+package main
+
+import (
+    "fmt"
+    "myproject/utils" // 사용자 정의 패키지 import
+)
+
+func main() {
+    // utils 패키지의 함수 사용
+    max := utils.Max(10, 20)
+    repeated := utils.Repeat("Go ", 3)
+    
+    fmt.Println("최대값:", max)
+    fmt.Println("반복된 문자열:", repeated)
+    
+    // 아래 코드는 컴파일 에러 발생 (private 함수)
+    // utils.isPositive(10)
+}
+```
+
+✅ **Tip:**
+- Go 모듈을 사용하는 경우 go.mod 파일에 모듈 경로가 정의되어야 함.
+- 패키지 이름은 일반적으로 디렉토리 이름과 동일하게 설정.
+- 하나의 패키지에 여러 .go 파일이 있을 수 있으며, 모두 같은 패키지명을 사용.
+- 패키지 내 모든 파일은 서로의 식별자(private 포함)에 접근 가능.
+
+---
+
+## **7️⃣ Go Modules**
+Go 1.11부터 도입된 **Go Modules**는 의존성 관리를 위한 공식 시스템이다.  
+✅ **go.mod 파일을 통해 프로젝트의 모듈 경로와 의존성을 관리한다.**  
+
+```go
+// go.mod 파일 생성
+// $ go mod init github.com/username/project
+
+// go.mod 파일 예시
+module github.com/username/project
+
+go 1.16
+
+require (
+    github.com/gin-gonic/gin v1.7.4
+    github.com/go-sql-driver/mysql v1.6.0
+)
+```
+
+### **🔹 모듈 사용 예시**
+```go
+package main
+
+import (
+    "fmt"
+    "github.com/gin-gonic/gin"
+)
+
+func main() {
+    r := gin.Default()
+    r.GET("/ping", func(c *gin.Context) {
+        c.JSON(200, gin.H{
+            "message": "pong",
+        })
+    })
+    fmt.Println("서버 시작...")
+    r.Run(":8080")
+}
+```
+
+✅ **Tip:**
+- `go mod init` 명령으로 새 모듈 초기화.
+- `go get` 명령으로 외부 패키지 설치.
+- `go mod tidy` 명령으로 사용하지 않는 의존성 제거 및 필요한 의존성 추가.
+- Go Modules를 사용하면 GOPATH 외부에서도 프로젝트 개발 가능.
+- 버전 관리를 통해 재현 가능한 빌드 보장.
+
+---
+
+## **8️⃣ 표준 라이브러리 활용**
+Go는 풍부한 **표준 라이브러리**를 제공하여 다양한 기능을 쉽게 구현할 수 있다.  
+✅ **자주 사용되는 표준 패키지들을 알아두면 개발 효율성이 크게 향상된다.**  
+
+```go
+package main
+
+import (
+    "encoding/json"  // JSON 처리
+    "fmt"           // 포맷팅된 I/O
+    "io/ioutil"     // I/O 유틸리티
+    "net/http"      // HTTP 클라이언트/서버
+    "os"            // OS 기능 인터페이스
+    "strings"       // 문자열 조작
+    "time"          // 시간 관련 기능
+)
+
+type User struct {
+    Name  string `json:"name"`
+    Email string `json:"email"`
+}
+
+func main() {
+    // HTTP 요청
+    resp, err := http.Get("https://api.example.com/users")
+    if err != nil {
+        fmt.Println("HTTP 요청 오류:", err)
+        os.Exit(1)
+    }
+    defer resp.Body.Close()
+    
+    // 응답 본문 읽기
+    body, err := ioutil.ReadAll(resp.Body)
+    if err != nil {
+        fmt.Println("응답 읽기 오류:", err)
+        os.Exit(1)
+    }
+    
+    // 대문자 변환
+    upperBody := strings.ToUpper(string(body))
+    fmt.Println("대문자 변환:", upperBody[:100]) // 처음 100자만 출력
+    
+    // JSON 파싱
+    var user User
+    err = json.Unmarshal(body, &user)
+    if err != nil {
+        fmt.Println("JSON 파싱 오류:", err)
+        os.Exit(1)
+    }
+    
+    // 현재 시간 출력
+    fmt.Println("현재 시간:", time.Now().Format("2006-01-02 15:04:05"))
+    fmt.Printf("사용자: %s (%s)\n", user.Name, user.Email)
+}
+```
+
+✅ **Tip:**
+- 표준 라이브러리는 https://pkg.go.dev/std 에서 확인 가능.
+- 외부 패키지보다 표준 라이브러리 사용을 우선 고려.
+- 표준 라이브러리는 안정성과 성능이 검증되어 있음.
+- 자주 사용되는 표준 패키지: fmt, strings, time, os, io, net/http, encoding/json 등.

@@ -11,10 +11,13 @@ Welcome to the Go Study Wiki. This Wiki serves as a central repository for techn
 - [KR\_연산자](https://github.com/somaz94/go-study/wiki/KR_%EC%97%B0%EC%82%B0%EC%9E%90)
 - [KR\_제어문](https://github.com/somaz94/go-study/wiki/KR_%EC%A0%9C%EC%96%B4%EB%AC%B8)
 - [KR\_반복문](https://github.com/somaz94/go-study/wiki/KR_%EB%B0%98%EB%B3%B5%EB%AC%B8)
-- [KR\_함수](https://github.com/somaz94/go-study/wiki/KR_%ED%95%A8%EC%88%98)
-- [KR\_함수고급](https://github.com/somaz94/go-study/wiki/KR_%ED%95%A8%EC%88%98%EA%B3%A0%EA%B8%89)
-- [KR\_클로저](https://github.com/somaz94/go-study/wiki/KR_%ED%81%B4%EB%A1%9C%EC%A0%80)
-- [KR\_배열](https://github.com/somaz94/go-study/wiki/KR_%EB%B0%B0%EC%97%B4)
+- [KR\_Function](https://github.com/somaz94/go-study/wiki/KR_Function)
+- [KR\_FunctionAdvanced](https://github.com/somaz94/go-study/wiki/KR_FunctionAdvanced)
+- [KR\_Closure](https://github.com/somaz94/go-study/wiki/KR_Closure)
+- [KR\_Array](https://github.com/somaz94/go-study/wiki/KR_Array)
+- [KR\_Slice](https://github.com/somaz94/go-study/wiki/KR_Slice)
+- [KR\_Map](https://github.com/somaz94/go-study/wiki/KR_Map)
+- [KR\_Package](https://github.com/somaz94/go-study/wiki/KR_Package)
 
 <br/>
 
