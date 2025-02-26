@@ -29,7 +29,9 @@ Welcome to the Go Study Wiki. This Wiki serves as a central repository for techn
 
 ### Advanced
 - [KR\_File_Input_Output](https://github.com/somaz94/go-study/wiki/KR_File_Input_Output)
-- [KR\_Http_Client_Programming](https://github.com/somaz94/go-study/wiki/KR_Http_Client_Programming)
+- [KR\_HTTP_Client_Programming](https://github.com/somaz94/go-study/wiki/KR_HTTP_Client_Programming)
+- [KR\_JSON_Processing](https://github.com/somaz94/go-study/wiki/KR_JSON_Processing)
+- [KR\_XML_Processing](https://github.com/somaz94/go-study/wiki/KR_XML_Processing)
 
 <br/>
 
