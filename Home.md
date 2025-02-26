@@ -52,6 +52,11 @@ Welcome to the Go Study Wiki. This Wiki serves as a central repository for techn
 - [KR\_gRPC_Programming](https://github.com/somaz94/go-study/wiki/KR_gRPC_Programming)
 - [KR\_Reflection_Programming](https://github.com/somaz94/go-study/wiki/KR_Reflection_Programming)
 - [KR\_Microservices](https://github.com/somaz94/go-study/wiki/KR_Microservices)
+- [KR\_Docker_Kubernetes](https://github.com/somaz94/go-study/wiki/KR_Docker_Kubernetes)
+- [KR\_Performance_Optimization](https://github.com/somaz94/go-study/wiki/KR_Performance_Optimization)
+- [KR\_Security_Best_Practices](https://github.com/somaz94/go-study/wiki/KR_Security_Best_Practices)
+- [KR\_Code_Generation](https://github.com/somaz94/go-study/wiki/KR_Code_Generation)
+- [KR\_Dependency_Injection](https://github.com/somaz94/go-study/wiki/KR_Dependency_Injection)
 
 <br/>
 
