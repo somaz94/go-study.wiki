@@ -10,6 +10,7 @@ Welcome to the Go Study Wiki. This Wiki serves as a central repository for techn
 - [KR\_VariableConstant](https://github.com/somaz94/go-study/wiki/KR_VariableConstant)
 - [KR\_DataType](https://github.com/somaz94/go-study/wiki/KR_DataType)
 - [KR\_Operator](https://github.com/somaz94/go-study/wiki/KR_Operator)
+- [KR\_Pointer](https://github.com/somaz94/go-study/wiki/KR_Pointer)
 - [KR\_ControlStatement](https://github.com/somaz94/go-study/wiki/KR_ControlStatement)
 - [KR\_LoopStatement](https://github.com/somaz94/go-study/wiki/KR_LoopStatement)
 - [KR\_Function](https://github.com/somaz94/go-study/wiki/KR_Function)
@@ -18,6 +19,9 @@ Welcome to the Go Study Wiki. This Wiki serves as a central repository for techn
 - [KR\_Array](https://github.com/somaz94/go-study/wiki/KR_Array)
 - [KR\_Slice](https://github.com/somaz94/go-study/wiki/KR_Slice)
 - [KR\_Map](https://github.com/somaz94/go-study/wiki/KR_Map)
+- [KR\_String](https://github.com/somaz94/go-study/wiki/KR_String)
+- [KR\_TypeConversion](https://github.com/somaz94/go-study/wiki/KR_TypeConversion)
+- [KR\_Time](https://github.com/somaz94/go-study/wiki/KR_Time)
 - [KR\_Package](https://github.com/somaz94/go-study/wiki/KR_Package)
 - [KR\_Struct](https://github.com/somaz94/go-study/wiki/KR_Struct)
 - [KR\_Method](https://github.com/somaz94/go-study/wiki/KR_Method)
@@ -42,6 +46,12 @@ Welcome to the Go Study Wiki. This Wiki serves as a central repository for techn
 - [KR\_Test_Programming](https://github.com/somaz94/go-study/wiki/KR_Test_Programming)
 - [KR\_Window_Programming](https://github.com/somaz94/go-study/wiki/KR_Window_Programming)
 - [KR\_File_Input_Output_Programming](https://github.com/somaz94/go-study/wiki/KR_File_Input_Output_Programming)
+- [KR\_Concurrency_Patterns](https://github.com/somaz94/go-study/wiki/KR_Concurrency_Patterns)
+- [KR\_WebSocket_Programming](https://github.com/somaz94/go-study/wiki/KR_WebSocket_Programming)
+- [KR\_Context_Programming](https://github.com/somaz94/go-study/wiki/KR_Context_Programming)
+- [KR\_gRPC_Programming](https://github.com/somaz94/go-study/wiki/KR_gRPC_Programming)
+- [KR\_Reflection_Programming](https://github.com/somaz94/go-study/wiki/KR_Reflection_Programming)
+- [KR\_Microservices](https://github.com/somaz94/go-study/wiki/KR_Microservices)
 
 <br/>
 
