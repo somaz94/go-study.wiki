@@ -1,173 +1,180 @@
-### 📌 Go 제어문 정리 (if 문 & switch 문)
+### 📌 Go 반복문 정리 (for 문 & 반복문 제어문)
 
 ---
 
-## **1️⃣ if 문 (조건문)**  
-Go의 `if` 문은 조건이 `true`일 경우 해당 블록을 실행한다.  
-✅ **괄호(`()`) 없이 작성하며, `{`는 반드시 같은 줄에 있어야 한다.**  
+## **1️⃣ for 문 (기본 반복문)**  
+Go에서는 **`for` 루프** 하나만 존재하며, 다른 언어의 `while`, `do-while`을 포함한 반복문을 모두 대체한다.  
+✅ **`()` 없이 작성하며, `{`는 반드시 같은 줄에 있어야 한다.**  
 
 ```go
-x := 15
+sum := 0
 
-if x > 10 {  // 조건이 true일 때 실행
-    fmt.Println("x는 10보다 큽니다.")
-} else if x == 10 {  // 추가 조건
-    fmt.Println("x는 10입니다.")
-} else {  // 위의 모든 조건이 false일 경우 실행
-    fmt.Println("x는 10보다 작습니다.")
+for i := 1; i <= 10; i++ {  // 초기값; 조건식; 증감식
+    sum += i
+}
+
+fmt.Println("총합:", sum)
+```
+
+**📌 실행 결과**
+```
+총합: 55
+```
+
+✅ **Tip:**
+- for 문의 조건식이 true인 동안 반복 실행.
+- i++는 i = i + 1과 동일.
+
+---
+
+## **2️⃣ for 문 (조건식만 사용하는 반복문)**
+Go에서는 for 문에서 초기값과 증감식을 생략하고, 조건식만 사용할 수 있다.
+✅ 이는 다른 언어의 while 루프와 동일한 역할을 한다.
+
+```go
+num := 1
+
+for num < 100 {  // 조건식만 사용
+    num *= 2
+}
+
+fmt.Println("최종 값:", num)
+```
+
+**📌 실행 결과**
+```
+최종 값: 128
+```
+
+✅ **Tip:**
+- for 문에서 조건식만 사용하면 while과 같은 효과를 가짐.
+- num *= 2는 num = num * 2과 동일.
+
+---
+
+## **3️⃣ for 문 (무한 루프)**
+✅ for 문의 모든 조건을 생략하면 무한 루프가 된다.
+✅ 프로그램이 멈추지 않으므로 Ctrl + C로 종료해야 함.
+
+```go
+for {
+    fmt.Println("무한 루프 실행 중...")
+}
+```
+
+**📌 실행 결과 (무한 반복)**
+```
+무한 루프 실행 중...
+무한 루프 실행 중...
+...
+```
+
+✅ **Tip:**
+- for 문의 모든 요소를 생략하면 무한 루프 실행.
+- break 문을 사용해 루프를 빠져나올 수 있음.
+
+---
+
+## **4️⃣ for range 문 (컬렉션 순회)**
+✅ for range 문을 사용하면 배열, 슬라이스, 맵 등 컬렉션을 쉽게 순회할 수 있다.
+✅ index 와 value 를 순서대로 가져올 수 있음.
+
+```go
+names := []string{"김철수", "이영희", "박지성"}
+
+for index, name := range names {
+    fmt.Println(index, name)
 }
 ```
 
 **📌 실행 결과**
 ```
-x는 10보다 큽니다.
+0 김철수
+1 이영희
+2 박지성
 ```
 
-✅ **Tip:**  
-- `if` 문에는 반드시 `Boolean` 타입 조건을 사용해야 함.  
-- C/C++처럼 `1`, `0` 같은 숫자로 참/거짓 표현 불가.  
+✅ **Tip:**
+- 첫 번째 변수(index)는 인덱스 값, 두 번째 변수(name)는 해당 요소 값.
+- _ (언더스코어)를 사용하여 필요 없는 변수 생략 가능.
+
+```go
+for _, name := range names {
+    fmt.Println(name)
+}
+```
 
 ---
 
-### **🔹 if 문에서 변수 선언 (Optional Statement 사용)**
-Go에서는 `if` 문 내부에서 변수를 선언할 수 있음.
+## **5️⃣ 반복문 제어 (break, continue, goto)**
+✅ break : 반복문을 즉시 종료
+✅ continue : 해당 반복을 건너뛰고 다음 반복 실행
+✅ goto : 지정된 레이블 위치로 이동
 
 ```go
-if result := x * 2; result > 20 {
-    fmt.Println("결과값이 20을 초과합니다:", result)
+num := 1
+
+for num < 20 {
+    if num == 10 {
+        fmt.Println("10에서 반복 중단")
+        break  // 루프 종료
+    }
+    if num%2 == 0 {
+        num++
+        continue  // 짝수는 건너뛰고 다음 반복 실행
+    }
+    fmt.Println(num)
+    num++
 }
 ```
 
 **📌 실행 결과**
 ```
-결과값이 20을 초과합니다: 30
+1
+3
+5
+7
+9
+10에서 반복 중단
 ```
 
-✅ **Tip:**  
-- `result` 변수는 `if` 블록 내에서만 유효.  
-- `if` 블록 바깥에서 사용하면 **컴파일 오류 발생!**  
+✅ **Tip:**
+- break를 만나면 즉시 반복문을 종료.
+- continue를 만나면 현재 반복을 건너뛰고 다음 루프로 이동.
 
 ---
 
-## **2️⃣ switch 문 (조건 분기문)**  
-`switch` 문은 여러 개의 조건을 비교할 때 사용된다.  
+## **6️⃣ break 레이블 (중첩 루프 종료)**
+✅ break 뒤에 레이블을 사용하면 중첩된 루프에서 특정 지점을 탈출할 수 있다.
 
 ```go
-day := 3
-var dayName string
+i := 0
 
-switch day {
-case 1:
-    dayName = "월요일"
-case 2:
-    dayName = "화요일"
-case 3, 4:
-    dayName = "수요일 또는 목요일"
-default:
-    dayName = "기타 요일"
+L1:
+for {  // 무한 루프
+    for j := 0; j < 3; j++ {
+        if i == 2 {
+            break L1  // L1 레이블 위치로 이동
+        }
+        fmt.Println("i:", i, "j:", j)
+    }
+    i++
 }
 
-fmt.Println(dayName)
+fmt.Println("루프 종료")
 ```
 
 **📌 실행 결과**
 ```
-수요일 또는 목요일
+i: 0 j: 0
+i: 0 j: 1
+i: 0 j: 2
+i: 1 j: 0
+i: 1 j: 1
+i: 1 j: 2
+루프 종료
 ```
 
-✅ **Tip:**  
-- 여러 개의 `case` 값을 쉼표(`,`)로 구분하여 나열 가능.  
-- `default` 문을 사용하여 모든 case에 해당하지 않을 때 처리 가능.  
-
----
-
-### **🔹 switch 문에서 표현식 사용**
-`switch` 문에서는 변수뿐만 아니라 **표현식(Expression)** 을 사용할 수도 있다.
-
-```go
-num := 8
-
-switch double := num * 2; {
-case double > 10:
-    fmt.Println("값이 10보다 큼:", double)
-case double == 10:
-    fmt.Println("값이 정확히 10:", double)
-default:
-    fmt.Println("값이 10보다 작음:", double)
-}
-```
-
-**📌 실행 결과**
-```
-값이 10보다 큼: 16
-```
-
-✅ **Tip:**  
-- `switch` 뒤에 변수 없이 사용 가능.  
-- `case` 조건에는 **표현식 사용 가능** (`double > 10` 같은 조건문).  
-
----
-
-## **3️⃣ Type Switch (타입 스위치)**
-변수의 **타입을 판별**하여 실행할 수도 있다.
-
-```go
-var v interface{}
-v = 3.14  // float 타입
-
-switch v.(type) {
-case int:
-    fmt.Println("정수형입니다.")
-case float64:
-    fmt.Println("실수형입니다.")
-case string:
-    fmt.Println("문자열입니다.")
-default:
-    fmt.Println("알 수 없는 타입입니다.")
-}
-```
-
-**📌 실행 결과**
-```
-실수형입니다.
-```
-
-✅ **Tip:**  
-- `switch v.(type)` 을 사용하면 `v`의 타입을 확인 가능.  
-- **인터페이스 타입(`interface{}`) 변수를 활용**해야 함.  
-
----
-
-## **4️⃣ fallthrough (case 문 계속 실행)**
-기본적으로 `switch` 문은 **첫 번째 `case` 문을 실행한 후 종료**되지만, `fallthrough` 키워드를 사용하면 **다음 `case` 문도 실행**할 수 있다.
-
-```go
-num := 2
-
-switch num {
-case 1:
-    fmt.Println("1 이하")
-    fallthrough
-case 2:
-    fmt.Println("2 이하")
-    fallthrough
-case 3:
-    fmt.Println("3 이하")
-    fallthrough
-default:
-    fmt.Println("기본값")
-}
-```
-
-**📌 실행 결과**
-```
-2 이하
-3 이하
-기본값
-```
-
-✅ **Tip:**  
-- `fallthrough`를 사용하면 **다음 `case` 문을 강제로 실행**함.  
-- 마지막 `case` 문에서 `fallthrough`를 사용하면 **에러 발생!**  
-
----
+✅ **Tip:**
+- break L1 을 사용하면 외부 루프까지 한 번에 탈출 가능.
+- 일반적인 break 는 가장 가까운 for 루프만 탈출.
