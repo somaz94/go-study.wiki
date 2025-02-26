@@ -19,6 +19,10 @@ Welcome to the Go Study Wiki. This Wiki serves as a central repository for techn
 - [KR\_Map](https://github.com/somaz94/go-study/wiki/KR_Map)
 - [KR\_Package](https://github.com/somaz94/go-study/wiki/KR_Package)
 - [KR\_Struct](https://github.com/somaz94/go-study/wiki/KR_Struct)
+- [KR\_Method](https://github.com/somaz94/go-study/wiki/KR_Method)
+- [KR\_Interface](https://github.com/somaz94/go-study/wiki/KR_Interface)
+- [KR\_Error](https://github.com/somaz94/go-study/wiki/KR_Error)
+- [KR\_DeferPanic](https://github.com/somaz94/go-study/wiki/KR_DeferPanic)
 
 <br/>
 
