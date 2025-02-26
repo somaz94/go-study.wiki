@@ -28,7 +28,7 @@ Welcome to the Go Study Wiki. This Wiki serves as a central repository for techn
 - [KR\_Channel](https://github.com/somaz94/go-study/wiki/KR_Channel)
 
 ### Advanced
-- [File_Input_Output](https://github.com/somaz94/go-study/wiki/File_Input_Output)
+- [KR\_File_Input_Output](https://github.com/somaz94/go-study/wiki/KR_File_Input_Output)
 
 <br/>
 
