@@ -14,6 +14,7 @@ Welcome to the Go Study Wiki. This Wiki serves as a central repository for techn
 - [KR\_함수](https://github.com/somaz94/go-study/wiki/KR_%ED%95%A8%EC%88%98)
 - [KR\_함수고급](https://github.com/somaz94/go-study/wiki/KR_%ED%95%A8%EC%88%98%EA%B3%A0%EA%B8%89)
 - [KR\_클로저](https://github.com/somaz94/go-study/wiki/KR_%ED%81%B4%EB%A1%9C%EC%A0%80)
+- [KR\_배열](https://github.com/somaz94/go-study/wiki/KR_%EB%B0%B0%EC%97%B4)
 
 <br/>
 
