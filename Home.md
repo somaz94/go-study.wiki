@@ -57,6 +57,7 @@ Welcome to the Go Study Wiki. This Wiki serves as a central repository for techn
 - [KR\_Security_Best_Practices](https://github.com/somaz94/go-study/wiki/KR_Security_Best_Practices)
 - [KR\_Code_Generation](https://github.com/somaz94/go-study/wiki/KR_Code_Generation)
 - [KR\_Dependency_Injection](https://github.com/somaz94/go-study/wiki/KR_Dependency_Injection)
+- [KR\_Cgo_Programming](https://github.com/somaz94/go-study/wiki/KR_Cgo_Programming)
 
 <br/>
 
