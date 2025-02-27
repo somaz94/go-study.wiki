@@ -326,6 +326,13 @@ func main() {
 - `omitempty` 옵션으로 빈 값 생략 가능.
 - `-` 값을 사용하여 특정 필드 제외 가능.
 - `encoding/json` 패키지의 Marshal/Unmarshal 함수로 변환.
+- `[]` 값을 사용하여 배열 형식으로 지정 가능.
+```go
+config := GitConfig{
+    PRLabels: []string{"bugfix", "documentation", "enhancement"},
+}
+fmt.Println(config.PRLabels)  // 출력: [bugfix documentation enhancement]
+```
 
 ---
 
