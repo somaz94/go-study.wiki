@@ -102,7 +102,7 @@ func main() {
 ```
 
 ✅ **Tip:**
-- 초기화되지 않은 필드는 Zero value를 가짐 (숫자: 0, 문자열: "", 불리언: false, 포인터: nil).
+- 초기화되지 않은 필드는 Zero value를 가짐 (int: 0, string: "", bool: false, pointer: nil).
 - 구조체 포인터를 통해 필드에 접근할 때도 `.` 연산자 사용 (자동 역참조).
 - 구조체는 기본적으로 mutable(가변적)하여 필드값 변경 가능.
 
