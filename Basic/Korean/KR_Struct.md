@@ -48,6 +48,7 @@ type Product struct {
 func main() {
     // 구조체 사용 예시는 아래에서 계속...
     fmt.Println("제품 구조체 정의 완료")
+    // 출력: 제품 구조체 정의 완료
 }
 ```
 
@@ -90,9 +91,13 @@ func main() {
     p4.Name = "이어폰"
     
     fmt.Println("제품1:", p1.Name, "가격:", p1.Price)
+    // 출력: 제품1: 노트북 가격: 1299.99
     fmt.Println("제품2:", p2.Name, "가격:", p2.Price)
+    // 출력: 제품2: 스마트폰 가격: 899.99
     fmt.Println("제품3:", p3.Name, "가격:", p3.Price)
+    // 출력: 제품3: 태블릿 가격: 499.99
     fmt.Println("제품4:", p4.Name) // 포인터지만 자동으로 역참조됨
+    // 출력: 제품4: 이어폰
 }
 ```
 
@@ -125,8 +130,11 @@ func main() {
     laptop := NewProduct("P001", "고성능 노트북", 1499.99)
     
     fmt.Println("제품명:", laptop.Name)
+    // 출력: 제품명: 고성능 노트북
     fmt.Println("가격:", laptop.Price)
+    // 출력: 가격: 1499.99
     fmt.Println("재고 여부:", laptop.InStock)
+    // 출력: 재고 여부: true
 }
 ```
 
@@ -155,8 +163,11 @@ func main() {
     }
     
     fmt.Println("이름:", person.Name)
+    // 출력: 이름: 홍길동
     fmt.Println("나이:", person.Age)
+    // 출력: 나이: 30
     fmt.Println("주소:", person.Address)
+    // 출력: 주소: 서울시 강남구
 }
 ```
 
@@ -208,8 +219,11 @@ func main() {
     }
     
     fmt.Println("고객명:", customer.Name)
+    // 출력: 고객명: 김철수
     fmt.Println("도시:", customer.Address.City)
+    // 출력: 도시: 서울
     fmt.Println("청구지 우편번호:", customer.Billing.ZipCode)
+    // 출력: 청구지 우편번호: 06123
 }
 ```
 
@@ -253,12 +267,17 @@ func main() {
     
     // 임베디드 필드에 직접 접근 가능
     fmt.Println("이름:", emp.Name)         // emp.Person.Name과 동일
+    // 출력: 이름: 박지민
     fmt.Println("나이:", emp.Age)          // emp.Person.Age와 동일
+    // 출력: 나이: 28
     fmt.Println("직원번호:", emp.EmployeeID)
+    // 출력: 직원번호: 10001
     fmt.Println("직급:", emp.Position)
+    // 출력: 직급: 개발자
     
     // 명시적으로 임베디드 구조체 접근도 가능
     fmt.Println("주소:", emp.Person.Address)
+    // 출력: 주소: 부산시 해운대구
 }
 ```
 
@@ -304,6 +323,15 @@ func main() {
         return
     }
     fmt.Println(string(jsonData))
+    // 출력:
+    // {
+    //   "id": "P005",
+    //   "name": "스마트워치",
+    //   "price": 299.99,
+    //   "created_at": "2023-07-15T14:30:45.123456789+09:00",
+    //   "in_stock": true,
+    //   "tags": ["전자기기", "웨어러블"]
+    // }
     
     // JSON을 구조체로 변환
     jsonStr := `{"id":"P006","name":"블루투스 스피커","price":129.99,"in_stock":true}`
@@ -316,7 +344,9 @@ func main() {
     }
     
     fmt.Println("파싱된 제품명:", newProduct.Name)
+    // 출력: 파싱된 제품명: 블루투스 스피커
     fmt.Println("파싱된 가격:", newProduct.Price)
+    // 출력: 파싱된 가격: 129.99
 }
 ```
 
@@ -353,7 +383,9 @@ func main() {
     
     // 구조체 비교
     fmt.Println("p1 == p2:", p1 == p2)  // true
+    // 출력: p1 == p2: true
     fmt.Println("p1 == p3:", p1 == p3)  // false
+    // 출력: p1 == p3: false
     
     // 비교 불가능한 필드가 있는 구조체
     type ComplexData struct {
@@ -402,12 +434,16 @@ func main() {
     // 메서드 호출
     area := rect.Area()
     fmt.Println("넓이:", area)  // 50
+    // 출력: 넓이: 50
     
     // 포인터 리시버 메서드 호출
     rect.Scale(2)  // 자동으로 &rect로 변환됨
     fmt.Println("크기 조정 후 너비:", rect.Width)   // 20
+    // 출력: 크기 조정 후 너비: 20
     fmt.Println("크기 조정 후 높이:", rect.Height)  // 10
+    // 출력: 크기 조정 후 높이: 10
     fmt.Println("크기 조정 후 넓이:", rect.Area())  // 200
+    // 출력: 크기 조정 후 넓이: 200
 }
 ```
 
