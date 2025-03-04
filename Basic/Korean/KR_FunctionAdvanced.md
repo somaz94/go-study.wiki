@@ -34,6 +34,21 @@ func main() {
 ✅ **Tip:**
 - 익명 함수는 `func` 뒤에 **함수명을 명시하지 않고 정의**됨.  
 - **변수에 할당된 후 `변수명(파라미터)` 형태로 호출 가능**.
+- Go에서 `func(nums ...int)`와 같이 함수의 매개변수에 `...`을 붙이면, **가변 인자**를 받겠다는 의미다.
+
+### 📌 가변 인자란?
+- 매개변수의 개수가 정해져 있지 않고, **0개부터 여러 개까지** 전달 가능.
+- `nums`는 `[]int` 타입의 **슬라이스(slice)**로 인식된다.
+- 즉, 아래 함수는 정수 여러 개를 받을 수 있는 함수다.
+
+```go
+func sum(nums ...int) int {
+    total := 0
+    for _, num := range nums {
+        total += num
+    }
+}
+```
 
 ---
 
@@ -82,7 +97,7 @@ func calculate(operation func(int, int) int, x int, y int) int {
 ---
 
 ## **3️⃣ 함수 원형 정의 (Function Type with type)**
-type 키워드를 사용하여 함수 원형(타입)을 정의할 수 있다.
+`type` 키워드를 사용하여 함수 원형(타입)을 정의할 수 있다.<br/>
 이러한 기능을 델리게이트(Delegate) 패턴이라고 하며, 코드 가독성을 향상시킴.
 
 ```go
