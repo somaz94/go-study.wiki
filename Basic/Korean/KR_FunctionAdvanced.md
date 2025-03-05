@@ -187,8 +187,73 @@ func createCounter(start int) func() int {
 ---
 
 ## **5️⃣ 고차 함수 (Higher-Order Function)**
-고차 함수는 **함수를 인자로 받거나 함수를 반환하는 함수**를 말함.
+고차 함수는 **다른 함수를 매개변수로 받거나, 결과로 함수를 반환하는 함수** 를 말함.
 
+| 기능 | 설명 | 예시 |
+| --- | --- | --- |
+| 함수를 인자로 받음 | 함수가 다른 함수를 매개변수로 받는 경우 | `mapFunc` |
+| 함수를 반환함 | 함수가 새로운 함수를 리턴하는 경우 | `makeAdder` |
+
+**함수를 반환하는 고차 함수 예제 (`makeAdder`)**
+```go
+func makeAdder(base int) func(int) int {
+    return func(n int) int {
+        return base + n
+    }
+}
+```
+
+**분석**
+- `makeAdder`는 고차 함수 (함수를 반환)
+- 매개변수 `base` (기본값)
+- 반환값 `함수 → func(int) int 타입의 함수`
+
+**동작 흐름**
+- `makeAdder(10)`을 호출하면, `base`가 10인 함수를 반환함.
+- 반환된 함수는 `n`을 받아서 `base + n`을 계산하는 역할을 함.
+- 즉, 반환된 함수는 `n`을 10 더하는 역할을 가진 `Adder` 함수가 됨.
+```go
+adder := makeAdder(10)  // adder는 func(int) int 타입 함수가 됨
+fmt.Println(adder(5))   // 10 + 5 = 15 출력
+```
+
+**함수를 인자로 받는 고차 함수 예제 (`mapFunc`)**
+```go
+func mapFunc(numbers []int, fn func(int) int) []int {
+    result := make([]int, len(numbers))
+    for i, v := range numbers {
+        result[i] = fn(v)
+    }
+    return result
+}
+```
+
+**분석**
+- `mapFunc`는 고차 함수 (함수를 인자로 받음)
+- 매개변수 `numbers` (정수 배열)
+- 매개변수 `fn` (정수를 받아서 정수를 반환하는 함수)
+- 반환값 `[]int` (정수 배열)
+
+**동작 흐름**
+- `mapFunc`는 리스트(numbers)와, 각 요소를 처리할 함수(fn)를 받음.
+- 반복문을 돌면서 각 요소에 `fn`을 적용하고, 그 결과를 새로운 리스트에 저장.
+- 최종적으로 변환된 리스트 반환.
+```go
+numbers := []int{1, 2, 3, 4, 5}
+squared := mapFunc(numbers, func(n int) int {
+    return n * n
+})
+fmt.Println(squared)  // [1 4 9 16 25]
+```
+
+**고차 함수 설명**
+| 타입 | 예제 | 설명 |
+| --- | --- | --- |
+| 함수를 반환하는 고차 함수 | makeAdder | 클로저를 만들어 "기본값 + 입력값" 계산하는 함수 반환 |
+| 함수를 받는 고차 함수 | mapFunc | 각 요소에 함수를 적용해서 새로운 리스트 생성 |
+
+
+**최종 예제 코드**
 ```go
 package main
 
