@@ -26,11 +26,11 @@ func counter() func() int {
 package main
 import "fmt"
 
-func counter() func() int {
-    count := 0  // 클로저가 유지할 변수
+func counter() func() int {  // 첫 번째 함수 선언
+    count := 0  // 클로저가 유지할 변수 count 변수는 클로저에 의해 캡처됨
 
-    return func() int {
-        count++  // 외부 변수를 증가
+    return func() int { // 두 번째 함수 선언 (익명 함수)
+        count++  // 외부 변수를 증가 캡처된 count 변수 접근 및 수정
         return count
     }
 }
