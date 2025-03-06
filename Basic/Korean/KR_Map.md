@@ -15,8 +15,8 @@ idMap = make(map[int]string)
 ```
 
 ✅ **Tip:**
-- 맵은 참조 타입(Reference Type) 으로, nil 값으로 초기화됨.
-- make() 함수를 사용해야 메모리에 할당되고 사용할 수 있음.
+- 맵은 참조 타입(Reference Type) 으로, `nil` 값으로 초기화됨.
+- `make()` 함수를 사용해야 메모리에 할당되고 사용할 수 있음.
 
 ---
 
@@ -32,8 +32,8 @@ tickers := map[string]string{
 ```
 
 ✅ **Tip:**
-- map[Key타입]Value타입{} 형식으로 선언 가능.
-- { key: value } 형태로 여러 값을 초기화 가능.
+- `map[Key타입]Value타입{}` 형식으로 선언 가능.
+- `{ key: value }` 형태로 여러 값을 초기화 가능.
 
 ---
 
@@ -62,7 +62,7 @@ fmt.Println(prices["Mango"]) // 0.0 (float64의 zero 값) 출력
 ---
 
 ## **4️⃣ Map 값 삭제**
-맵에서 특정 키를 삭제하려면 delete() 함수를 사용하면 됨.
+맵에서 특정 키를 삭제하려면 `delete()` 함수를 사용하면 됨.
 
 ```go
 delete(prices, "Apple") // Apple 키 삭제
@@ -88,13 +88,13 @@ if exists {
 ```
 
 ✅ **Tip:**
-- exists 값이 true면 키가 존재함.
-- 키가 없으면 false를 반환하며, val은 타입의 기본값(0.0)이 됨.
+- `exists` 값이 `true`면 키가 존재함.
+- 키가 없으면 `false`를 반환하며, `val`은 타입의 기본값(0.0)이 됨.
 
 ---
 
 ## **6️⃣ for range를 사용한 Map 순회**
-Map의 모든 요소를 순회하려면 for range 문을 사용하면 됨.
+Map의 모든 요소를 순회하려면 `for range` 문을 사용하면 됨.
 
 ```go
 students := map[int]string{
@@ -111,19 +111,19 @@ for id, name := range students {
 
 ✅ **Tip:**
 - Map은 순서가 보장되지 않음 (Unordered).
-- for range를 사용하면 각 요소의 키와 값을 얻을 수 있음.
+- `for range`를 사용하면 각 요소의 키와 값을 얻을 수 있음.
 
 ---
 
 ## **7️⃣ Map 크기 확인**
-Map에 저장된 요소의 개수를 확인하려면 len() 함수를 사용하면 됨.
+Map에 저장된 요소의 개수를 확인하려면 `len()` 함수를 사용하면 됨.
 
 ```go
 fmt.Println("학생 수:", len(students)) // 3 출력
 ```
 
 ✅ **Tip:**
-- len() 함수는 맵에 저장된 키-값 쌍의 개수를 반환함.
+- `len()` 함수는 맵에 저장된 키-값 쌍의 개수를 반환함.
 
 ---
 
