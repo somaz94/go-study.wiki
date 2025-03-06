@@ -407,6 +407,80 @@ func main() {
 - 비교 불가능한 필드가 있는 구조체는 `reflect.DeepEqual()` 함수 사용 가능.
 - 커스텀 비교 함수를 작성하여 구조체 비교 로직 구현 가능.
 
+```go
+package main
+
+import (
+    "fmt"
+    "reflect"
+)
+
+type ComplexData struct {
+    Name  string
+    Data  []int      // 슬라이스 (비교 불가능)
+    Map   map[string]int  // 맵 (비교 불가능)
+}
+
+func main() {
+    // 비교할 구조체 생성
+    c1 := ComplexData{
+        Name: "데이터1",
+        Data: []int{1, 2, 3},
+        Map: map[string]int{"a": 1, "b": 2},
+    }
+    
+    c2 := ComplexData{
+        Name: "데이터1",
+        Data: []int{1, 2, 3},
+        Map: map[string]int{"a": 1, "b": 2},
+    }
+    
+    c3 := ComplexData{
+        Name: "데이터1",
+        Data: []int{1, 2, 4},  // 다른 값
+        Map: map[string]int{"a": 1, "b": 2},
+    }
+
+    // reflect.DeepEqual을 사용한 비교
+    fmt.Println("c1 == c2:", reflect.DeepEqual(c1, c2))  // true
+    fmt.Println("c1 == c3:", reflect.DeepEqual(c1, c3))  // false
+
+    // 중첩 구조체 비교
+    type NestedStruct struct {
+        Info    ComplexData
+        Active  bool
+    }
+
+    n1 := NestedStruct{
+        Info:   c1,
+        Active: true,
+    }
+
+    n2 := NestedStruct{
+        Info:   c2,
+        Active: true,
+    }
+
+    fmt.Println("n1 == n2:", reflect.DeepEqual(n1, n2))  // true
+
+    // 슬라이스 비교
+    slice1 := []int{1, 2, 3, 4}
+    slice2 := []int{1, 2, 3, 4}
+    slice3 := []int{1, 2, 3, 5}
+
+    fmt.Println("slice1 == slice2:", reflect.DeepEqual(slice1, slice2))  // true
+    fmt.Println("slice1 == slice3:", reflect.DeepEqual(slice1, slice3))  // false
+
+    // 맵 비교
+    map1 := map[string]int{"a": 1, "b": 2}
+    map2 := map[string]int{"b": 2, "a": 1}  // 순서가 다르지만 내용은 같음
+    map3 := map[string]int{"a": 1, "b": 3}
+
+    fmt.Println("map1 == map2:", reflect.DeepEqual(map1, map2))  // true
+    fmt.Println("map1 == map3:", reflect.DeepEqual(map1, map3))  // false
+}
+```
+
 ---
 
 ## **🔟 구조체 메서드**
