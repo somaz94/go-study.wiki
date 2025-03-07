@@ -6,47 +6,141 @@
 Go의 **defer** 키워드는 함수가 종료되기 직전에 특정 구문을 실행하도록 예약한다.  
 ✅ **리소스 해제, 파일 닫기, 뮤텍스 잠금 해제 등에 주로 사용된다.**  
 
+### 1. defer의 기본 동작
 ```go
-package main
-
-import (
-    "fmt"
-    "io/ioutil"
-    "net/http"
-)
-
-func fetchWebpage(url string) {
-    // HTTP 요청 생성
-    resp, err := http.Get(url)
-    if err != nil {
-        fmt.Println("HTTP 요청 오류:", err)
-        return
-    }
+func example() {
+    fmt.Println("함수 시작")
     
-    // 함수 종료 전에 response body를 닫도록 예약
-    defer resp.Body.Close()
+    // defer 문은 선언된 즉시 평가되지만, 실행은 함수가 종료될 때 수행됨
+    defer fmt.Println("이 문장은 함수가 종료될 때 실행됩니다")
     
-    // 응답 본문 읽기
-    body, err := ioutil.ReadAll(resp.Body)
-    if err != nil {
-        fmt.Println("응답 읽기 오류:", err)
-        return
-    }
-    
-    fmt.Printf("웹페이지 크기: %d 바이트\n", len(body))
-    fmt.Println("첫 100자:", string(body[:100]))
+    fmt.Println("함수 실행 중")
+    fmt.Println("함수 종료")
 }
 
-func main() {
-    fetchWebpage("https://golang.org")
+// 출력:
+// 함수 시작
+// 함수 실행 중
+// 함수 종료
+// 이 문장은 함수가 종료될 때 실행됩니다
+```
+
+### 2. defer의 실행 순서 (LIFO)
+```go
+func deferOrder() {
+    fmt.Println("시작")
+    
+    defer fmt.Println("첫 번째 defer")    // 세 번째로 실행
+    defer fmt.Println("두 번째 defer")    // 두 번째로 실행
+    defer fmt.Println("세 번째 defer")    // 첫 번째로 실행
+    
+    fmt.Println("종료")
+}
+
+// 출력:
+// 시작
+// 종료
+// 세 번째 defer
+// 두 번째 defer
+// 첫 번째 defer
+```
+
+### 3. defer와 매개변수 평가
+```go
+func deferParams() {
+    i := 0
+    
+    // defer 문이 선언될 때 i의 값(0)이 평가됨
+    defer fmt.Println("defer 1:", i)
+    
+    i++
+    // defer 문이 선언될 때 i의 값(1)이 평가됨
+    defer fmt.Println("defer 2:", i)
+    
+    i++
+    fmt.Println("현재 i:", i)  // i는 2
+}
+
+// 출력:
+// 현재 i: 2
+// defer 2: 1
+// defer 1: 0
+```
+
+### 4. 실제 사용 예시
+```go
+func processFile(filename string) error {
+    // 파일 열기
+    file, err := os.Open(filename)
+    if err != nil {
+        return err
+    }
+    // 함수 종료 시 파일을 반드시 닫음
+    defer file.Close()
+    
+    // 데이터베이스 연결
+    db, err := sql.Open("mysql", "user:password@/dbname")
+    if err != nil {
+        return err
+    }
+    // 함수 종료 시 DB 연결을 반드시 닫음
+    defer db.Close()
+    
+    // 뮤텍스 잠금
+    mu.Lock()
+    // 함수 종료 시 뮤텍스를 반드시 해제
+    defer mu.Unlock()
+    
+    // ... 실제 작업 수행 ...
+    return nil
 }
 ```
 
-✅ **Tip:**
-- defer는 선언된 순간 함수의 인수가 평가됨.
-- 여러 defer 문이 있는 경우 LIFO(후입선출) 순서로 실행됨.
-- 함수가 정상 종료되든 panic으로 종료되든 defer는 항상 실행됨.
-- 리소스 관리에 매우 유용하며 코드를 더 안전하게 만듦.
+### 5. defer와 에러 처리
+```go
+func processData() (err error) {
+    // named return value를 사용
+    defer func() {
+        // 에러 발생 시 정리 작업 수행
+        if err != nil {
+            fmt.Printf("에러 발생: %v\n", err)
+            // 추가 정리 작업...
+        }
+    }()
+    
+    // ... 작업 수행 ...
+    return nil
+}
+```
+
+✅ **defer의 주요 특징:**
+1. **실행 시점**
+   - defer 문은 선언 시점에 평가됨
+   - 실제 실행은 함수가 종료될 때 수행
+   - return 문 실행 후, 함수가 실제로 반환되기 전에 실행
+
+2. **실행 순서**
+   - 후입선출(LIFO) 순서로 실행
+   - 가장 마지막에 defer된 함수가 가장 먼저 실행
+   - 스택(stack) 구조로 관리됨
+
+3. **매개변수 평가**
+   - defer 문의 매개변수는 defer 선언 시점에 평가
+   - 함수 실행 시점의 값이 아닌 defer 선언 시점의 값 사용
+   - 변수의 최종 값이 필요한 경우 클로저 사용
+
+4. **주요 사용 사례**
+   - 파일 핸들러 닫기
+   - 데이터베이스 연결 종료
+   - 뮤텍스 잠금 해제
+   - 리소스 정리
+   - 에러 처리 및 로깅
+
+5. **장점**
+   - 리소스 누수 방지
+   - 코드의 안정성 향상
+   - 실수로 인한 버그 감소
+   - 코드 가독성 향상
 
 ---
 
