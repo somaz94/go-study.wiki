@@ -179,56 +179,145 @@ func main() {
 ---
 
 ## **5️⃣ 패키지 init 함수와 alias**
-패키지는 **init() 함수**를 통해 초기화 작업을 수행할 수 있다.  
-✅ **init() 함수는 패키지가 로드될 때 자동으로 호출되며, 여러 개 정의할 수 있다.**  
 
-```go
-package database
+### 1. init() 함수란?
+- 패키지가 로드될 때 자동으로 실행되는 특별한 함수
+- 패키지의 초기화 작업을 수행하는 데 사용
+- 직접 호출할 수 없으며, 프로그램 시작 시 자동으로 실행
 
-import "fmt"
-
-var db map[string]string
-
-// 패키지 로드 시 자동으로 호출됨
-func init() {
-    fmt.Println("데이터베이스 초기화 중...")
-    db = make(map[string]string)
-    db["admin"] = "admin123"
-}
-
-// GetUser - 사용자 정보 조회
-func GetUser(username string) string {
-    return db[username]
-}
-```
-
-### **🔹 패키지 alias 사용**
-동일한 이름의 패키지를 구분하거나, 패키지 이름을 간결하게 사용하기 위해 alias를 지정할 수 있다.
+### 2. init() 함수 실행 순서
+1. 패키지 레벨 변수 초기화
+2. init() 함수 실행
+3. main() 함수 실행
 
 ```go
 package main
 
-import (
-    "fmt"
-    mssql "github.com/denisenkom/go-mssqldb"
-    mysql "github.com/go-sql-driver/mysql"
-    _ "image/png" // init() 함수만 호출하기 위한 import
-)
+import "fmt"
+
+var count int
+
+// 변수 초기화
+func init() {
+    fmt.Println("첫 번째 init() 실행")
+    count = 1
+}
+
+// 여러 개의 init() 함수 가능
+func init() {
+    fmt.Println("두 번째 init() 실행")
+    count++
+}
 
 func main() {
-    // 각 데이터베이스 드라이버 사용
-    mysqlDB := mysql.Open("connection-string")
-    mssqlDB := mssql.Open("connection-string")
+    fmt.Println("main() 실행")
+    fmt.Printf("count: %d\n", count)
+}
+
+// 출력:
+// 첫 번째 init() 실행
+// 두 번째 init() 실행
+// main() 실행
+// count: 2
+```
+
+### 3. init() 함수 사용 예시
+```go
+package database
+
+import (
+    "database/sql"
+    "fmt"
+    _ "github.com/lib/pq" // PostgreSQL 드라이버
+)
+
+var db *sql.DB
+
+// 데이터베이스 연결 초기화
+func init() {
+    var err error
+    // 프로그램 시작 시 DB 연결
+    db, err = sql.Open("postgres", "host=localhost port=5432 user=admin password=secret")
+    if err != nil {
+        panic(err)
+    }
     
-    fmt.Println(mysqlDB, mssqlDB)
+    // 연결 테스트
+    if err = db.Ping(); err != nil {
+        panic(err)
+    }
+    fmt.Println("데이터베이스 연결 성공")
+}
+
+// 외부에서 사용할 함수
+func GetUser(id int) string {
+    // 이미 초기화된 db 사용
+    // ...
+    return "user"
 }
 ```
 
-✅ **Tip:**
-- init() 함수는 main() 함수보다 먼저 실행됨.
-- 여러 패키지의 init() 함수는 import 순서대로 실행됨.
-- _ (밑줄) alias를 사용하면 패키지의 init() 함수만 실행하고 식별자는 사용하지 않음.
-- 패키지 alias를 사용하면 이름 충돌을 방지하고 코드를 더 읽기 쉽게 만들 수 있음.
+### 4. 패키지 alias 사용 사례
+
+#### 1) 이름 충돌 방지
+```go
+import (
+    "database/sql"
+    mysql "github.com/go-sql-driver/mysql"
+    postgres "github.com/lib/pq"
+)
+
+func main() {
+    // 각각의 드라이버 사용
+    mysqlDB, _ := sql.Open("mysql", mysql.Config{}.FormatDSN())
+    postgresDB, _ := sql.Open("postgres", "postgres://localhost:5432")
+}
+```
+
+#### 2) 긴 패키지 이름 단순화
+```go
+import (
+    "fmt"
+    mux "github.com/gorilla/mux"  // 긴 이름을 짧게
+)
+
+func main() {
+    router := mux.NewRouter()
+    fmt.Println(router)
+}
+```
+
+#### 3) init() 함수만 실행
+```go
+import (
+    _ "image/png"  // PNG 이미지 포맷 등록을 위해 init()만 실행
+    _ "image/jpeg" // JPEG 이미지 포맷 등록을 위해 init()만 실행
+)
+
+func main() {
+    // 이미지 처리 코드
+    // png, jpeg 패키지의 함수는 직접 사용하지 않음
+}
+```
+
+### 5. 주의사항
+1. **init() 함수 특징**
+   - 매개변수를 가질 수 없음
+   - 반환값을 가질 수 없음
+   - 직접 호출할 수 없음
+   - 패키지당 여러 개 가능
+
+2. **사용 시 고려사항**
+   - 초기화 순서 의존성 주의
+   - 과도한 사용 지양
+   - 에러 처리 방안 필요
+   - 테스트 용이성 고려
+
+3. **권장 사용 사례**
+   - 드라이버 등록
+   - 전역 변수 초기화
+   - 환경 설정 로드
+   - 리소스 준비
 
 ---
 
