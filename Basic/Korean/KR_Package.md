@@ -260,45 +260,84 @@ func GetUser(id int) string {
 ### 4. 패키지 alias 사용 사례
 
 #### 1) 이름 충돌 방지
+여러 데이터베이스 드라이버를 동시에 사용할 때 alias를 활용하여 각 드라이버를 구분할 수 있다.
+
 ```go
 import (
-    "database/sql"
-    mysql "github.com/go-sql-driver/mysql"
-    postgres "github.com/lib/pq"
+    "database/sql"                        // 표준 SQL 인터페이스
+    mysql "github.com/go-sql-driver/mysql"    // MySQL 드라이버를 'mysql'로 alias
+    postgres "github.com/lib/pq"              // PostgreSQL 드라이버를 'postgres'로 alias
 )
 
 func main() {
-    // 각각의 드라이버 사용
-    mysqlDB, _ := sql.Open("mysql", mysql.Config{}.FormatDSN())
-    postgresDB, _ := sql.Open("postgres", "postgres://localhost:5432")
+    // MySQL 데이터베이스 연결
+    mysqlConfig := mysql.Config{
+        User:   "root",
+        Passwd: "password",
+        DBName: "testdb",
+        Net:    "tcp",
+        Addr:   "127.0.0.1:3306",
+    }
+    mysqlDB, err := sql.Open("mysql", mysqlConfig.FormatDSN())
+    if err != nil {
+        panic(err)
+    }
+    defer mysqlDB.Close()
+
+    // PostgreSQL 데이터베이스 연결
+    postgresDB, err := sql.Open("postgres", 
+        "host=localhost port=5432 user=postgres password=password dbname=testdb sslmode=disable")
+    if err != nil {
+        panic(err)
+    }
+    defer postgresDB.Close()
+
+    // 각 데이터베이스 사용 예시
+    var count int
+    // MySQL 쿼리
+    err = mysqlDB.QueryRow("SELECT COUNT(*) FROM users").Scan(&count)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("MySQL users count: %d\n", count)
+
+    // PostgreSQL 쿼리
+    err = postgresDB.QueryRow("SELECT COUNT(*) FROM users").Scan(&count)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("PostgreSQL users count: %d\n", count)
 }
 ```
 
-#### 2) 긴 패키지 이름 단순화
-```go
-import (
-    "fmt"
-    mux "github.com/gorilla/mux"  // 긴 이름을 짧게
-)
+✅ **alias 사용의 장점:**
+1. **명확한 구분**
+   - 각 드라이버의 출처와 용도를 명확히 구분
+   - 코드 가독성 향상
+   - 유지보수 용이성 증가
 
-func main() {
-    router := mux.NewRouter()
-    fmt.Println(router)
-}
-```
+2. **이름 충돌 방지**
+   - 서로 다른 패키지가 같은 이름을 사용할 때 구분 가능
+   - 예: 두 패키지 모두 `Config` 구조체를 제공하는 경우
 
-#### 3) init() 함수만 실행
-```go
-import (
-    _ "image/png"  // PNG 이미지 포맷 등록을 위해 init()만 실행
-    _ "image/jpeg" // JPEG 이미지 포맷 등록을 위해 init()만 실행
-)
+3. **코드 명확성**
+   ```go
+   // alias 없이 사용 시 (혼란스러울 수 있음)
+   config1 := pq.Config{}
+   config2 := mysql.Config{}
 
-func main() {
-    // 이미지 처리 코드
-    // png, jpeg 패키지의 함수는 직접 사용하지 않음
-}
-```
+   // alias 사용 시 (더 명확함)
+   postgresConfig := postgres.Config{}
+   mysqlConfig := mysql.Config{}
+   ```
+
+4. **패키지 버전 관리**
+   ```go
+   import (
+       mysqlv1 "github.com/go-sql-driver/mysql/v1"
+       mysqlv2 "github.com/go-sql-driver/mysql/v2"
+   )
+   ```
 
 ### 5. 주의사항
 1. **`init()` 함수 특징**
