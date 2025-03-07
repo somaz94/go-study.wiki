@@ -41,8 +41,8 @@ func main() {
 
 ✅ **Tip:**
 - main 패키지가 아닌 패키지는 라이브러리로 사용됨.
-- 실행 파일을 만들려면 반드시 main 패키지와 main() 함수가 필요함.
-- main() 함수는 인자를 받지 않으며 반환값도 없음.
+- 실행 파일을 만들려면 반드시 main 패키지와 `main()` 함수가 필요함.
+- `main()` 함수는 인자를 받지 않으며 반환값도 없음.
 
 ---
 
@@ -66,8 +66,8 @@ func main() {
 ```
 
 ✅ **Tip:**
-- Go 컴파일러는 GOROOT와 GOPATH 환경변수를 검색하여 패키지를 찾음.
-- 표준 패키지는 GOROOT에서, 사용자/외부 패키지는 GOPATH에서 찾음.
+- Go 컴파일러는 `GOROOT` 와 `GOPATH` 환경변수를 검색하여 패키지를 찾음.
+- 표준 패키지는 `GOROOT` 에서, 사용자/외부 패키지는 `GOPATH` 에서 찾음.
 - 사용하지 않는 패키지를 import하면 컴파일 에러 발생.
 
 ---
@@ -76,24 +76,105 @@ func main() {
 Go에서는 **식별자(함수, 변수, 상수, 타입 등)의 첫 글자 대소문자**로 접근 범위를 결정한다.  
 ✅ **대문자로 시작하면 외부에서 접근 가능(Public), 소문자로 시작하면 패키지 내부에서만 접근 가능(Private).**  
 
-```go
-package calculator
+### 1. Private vs Public 구분의 목적
+1. **캡슐화(Encapsulation)**
+   - 내부 구현 상세를 숨기고 필요한 인터페이스만 노출
+   - 코드 변경 시 영향 범위를 제한
+   - 실수로 인한 버그 방지
 
-// Add - 외부에서 접근 가능한 함수 (Public)
-func Add(a, b int) int {
-    return a + b
+2. **코드 안정성**
+   - 외부에서 직접 접근하면 안 되는 중요한 기능을 보호
+   - 의도하지 않은 수정 방지
+   - API의 안정성 보장
+
+### 2. Scope 예시
+```go
+// math/calculator.go
+package math
+
+// Max - 외부 패키지에서 사용 가능 (Public)
+func Max(a, b int) int {
+    return max(a, b)  // 내부 함수 호출
 }
 
-// subtract - 패키지 내부에서만 접근 가능한 함수 (Private)
-func subtract(a, b int) int {
-    return a - b
+// min - 같은 패키지 내에서만 사용 가능 (Private)
+func min(a, b int) int {
+    if a < b {
+        return a
+    }
+    return b
+}
+
+// Calculator - 외부에서 사용 가능한 구조체 (Public)
+type Calculator struct {
+    result int
+}
+
+// internalState - 패키지 내부에서만 사용하는 변수 (Private)
+var internalState = make(map[string]int)
+```
+
+```go
+// math/advanced.go (같은 패키지의 다른 파일)
+package math
+
+func Calculate() int {
+    // 같은 패키지 내에서는 private 멤버 접근 가능
+    value := min(5, 10)  // OK
+    internalState["temp"] = value  // OK
+    return value
 }
 ```
 
-✅ **Tip:**
-- 대문자로 시작하는 식별자는 다른 패키지에서 import 후 사용 가능.
-- 소문자로 시작하는 식별자는 같은 패키지 내에서만 사용 가능.
-- 이 규칙은 함수, 변수, 상수, 구조체, 인터페이스 등 모든 식별자에 적용됨.
+```go
+// main.go (다른 패키지)
+package main
+
+import "myapp/math"
+
+func main() {
+    // Public 멤버만 접근 가능
+    result := math.Max(10, 20)  // OK
+    calc := math.Calculator{}    // OK
+    
+    // Private 멤버는 접근 불가
+    // value := math.min(5, 10)        // 컴파일 에러!
+    // state := math.internalState     // 컴파일 에러!
+}
+```
+
+### 3. Private 사용이 권장되는 경우
+1. **내부 구현 세부사항**
+   - 헬퍼 함수
+   - 유틸리티 함수
+   - 임시 상태 저장 변수
+
+2. **변경 가능성이 높은 부분**
+   - 최적화 대상 코드
+   - 실험적 기능
+   - 임시 솔루션
+
+3. **보안 관련 기능**
+   - 인증 처리 로직
+   - 암호화 관련 함수
+   - 민감한 데이터 처리
+
+✅ **주요 특징:**
+1. **패키지 레벨 Scope**
+   - Private은 파일이 아닌 패키지 레벨에서 적용
+   - 같은 패키지 내 다른 파일에서는 접근 가능
+   - 다른 패키지에서는 접근 불가
+
+2. **명명 규칙**
+   - 대문자 시작: Public (예: `MaxValue`, `Calculate`)
+   - 소문자 시작: Private (예: `minValue`, `calculate`)
+   - 약어는 일관성 있게 대문자로 (예: `ID`, `URL`)
+
+3. **모듈화의 장점**
+   - 코드 재사용성 향상
+   - 유지보수 용이성
+   - 테스트 용이성
+   - 버전 관리 용이성
 
 ---
 
