@@ -194,6 +194,7 @@ func main() {
 **Type Assertion**은 인터페이스 값의 실제 타입을 확인하고 추출하는 방법이다.  
 ✅ **`x.(T)` 형태로 인터페이스 값 x가 타입 T임을 단언한다.**  
 
+### 1. Type Assertion 기본 사용
 ```go
 func main() {
     // 인터페이스 변수 선언 및 초기화
@@ -206,34 +207,90 @@ func main() {
     } else {
         fmt.Println("문자열 타입이 아님")
     }
-    
-    // 잘못된 Type Assertion
+}
+```
+
+### 2. Type Assertion 에러 처리
+```go
+func main() {
+    var i interface{} = "Hello, Go"
+
+    // 1. 안전한 방식 (권장)
     n, ok := i.(int)
     if ok {
         fmt.Println("정수 값:", n)
     } else {
-        fmt.Println("정수 타입이 아님")  // 정수 타입이 아님
+        fmt.Println("타입 변환 실패!")
+        fmt.Printf("n의 제로값: %d\n", n)  // n은 int의 제로값인 0
     }
+
+    // 2. 위험한 방식 (패닉 발생)
+    defer func() {
+        if r := recover(); r != nil {
+            fmt.Println("패닉 발생:", r)
+        }
+    }()
     
-    // 안전하지 않은 Type Assertion (패닉 발생 가능)
-    // n = i.(int)  // 런타임 패닉 발생!
-    
-    // 인터페이스 변수에 다른 타입 할당
-    i = 42
-    
-    // Type Assertion 다시 시도
-    n, ok = i.(int)
-    if ok {
-        fmt.Println("정수 값:", n)  // 정수 값: 42
-    }
+    n = i.(int)  // 패닉 발생: interface conversion: interface {} is string, not int
 }
 ```
 
-✅ **Tip:**
-- Type Assertion은 두 가지 값을 반환할 수 있음: 추출된 값과 성공 여부.
-- `value, ok := i.(Type)` 형태로 사용하면 안전하게 타입 확인 가능.
-- ok가 false면 value는 해당 타입의 제로값이 됨.
-- ok 변수 없이 사용하면 타입이 맞지 않을 경우 패닉 발생.
+### 3. 타입별 제로값
+```go
+var i interface{} = "Hello"
+
+// 각 타입 변환 실패 시의 제로값
+intVal, ok := i.(int)       // 0
+strVal, ok := i.(string)    // ""
+boolVal, ok := i.(bool)     // false
+floatVal, ok := i.(float64) // 0.0
+var ptr *int
+ptrVal, ok := i.(*int)      // nil
+```
+
+### 4. 다양한 타입 변환 예시
+```go
+var j interface{} = 123.45
+
+// float64로 변환 시도 (성공)
+if f, ok := j.(float64); ok {
+    fmt.Printf("float64 값: %.2f\n", f)
+}
+
+// int로 변환 시도 (실패)
+if n, ok := j.(int); ok {
+    fmt.Printf("int 값: %d\n", n)
+} else {
+    fmt.Printf("타입 변환 실패! (값: %d, 실제 타입: %T)\n", n, j)
+}
+```
+
+✅ **에러 발생 케이스:**
+1. **패닉이 발생하는 경우**:
+   - ok 변수 없이 직접 변환 시도 시
+   - 런타임 에러 메시지: `panic: interface conversion: interface {} is [실제 타입], not [변환하려는 타입]`
+
+2. **제로값이 반환되는 경우**:
+   - 변환 실패 시 해당 타입의 제로값 반환
+   - int → 0
+   - string → ""
+   - bool → false
+   - 포인터 → nil
+
+3. **타입 불일치 예시**:
+   ```go
+   var i interface{} = 42.5
+   n, ok := i.(int)      // 실패: float64를 int로 변환 불가
+   f, ok := i.(float32)  // 실패: float64를 float32로 변환 불가
+   d, ok := i.(float64)  // 성공: i는 실제로 float64 타입
+   ```
+
+✅ **안전한 Type Assertion을 위한 Tip:**
+1. 항상 `ok` 변수를 사용하여 변환 성공 여부 확인
+2. 변환 실패 시의 제로값 처리 로직 구현
+3. 필요한 경우 `recover()`를 사용하여 패닉 처리
+4. 가능하면 Type Switch 사용 고려 (여러 타입 처리 시)
+5. 타입 변환 전에 `reflect.TypeOf()`로 실제 타입 확인 가능
 
 ---
 
