@@ -20,7 +20,7 @@ func (c Circle) Area() float64 {
 func main() {
     circle := Circle{radius: 5}
     area := circle.Area() // 메서드 호출
-    fmt.Println("원의 넓이:", area)
+    fmt.Println("원의 넓이:", area) // 원의 넓이: 78.5 
 }
 ```
 
@@ -30,10 +30,108 @@ func main() {
 - 리시버(Receiver)를 통해 타입과 함수를 연결.
 - Go에서는 클래스 대신 이 방식으로 객체지향 프로그래밍을 구현.
 
+## **1-1️⃣ 리시버(Receiver)란?**
+리시버는 메서드가 속한 타입을 지정하는 매개변수입니다.  
+✅ **메서드의 정의에서 func 키워드와 메서드 이름 사이에 위치합니다.**
+
+```go
+type Person struct {
+    Name string
+    Age  int
+}
+
+// (p Person)이 리시버입니다
+func (p Person) Introduce() string {
+    return fmt.Sprintf("제 이름은 %s이고, %d살입니다.", p.Name, p.Age)
+}
+
+// (p *Person)이 포인터 리시버입니다
+func (p *Person) Birthday() {
+    p.Age++
+}
+```
+
+✅ **리시버의 특징:**
+- 리시버는 메서드가 호출될 때 암시적으로 전달됨
+- 리시버 변수명은 보통 타입의 첫 글자를 따서 짧게 작성 (예: Person -> p)
+- 리시버를 통해 메서드 내에서 타입의 필드와 다른 메서드에 접근 가능
+- 값 리시버와 포인터 리시버 중 선택 가능
+
+✅ **리시버 네이밍 규칙:**
+- 일관성 있게 사용 (한 타입 내에서 동일한 리시버 이름 사용)
+- 1-2글자로 간단하게 작성 (this, self 같은 긴 이름 지양)
+- 의미 있는 약자 사용 (예: p for Person, c for Client)
+
+```go
+type Rectangle struct {
+    width, height float64
+}
+
+// 좋은 예: 간단하고 일관된 리시버 이름
+func (r Rectangle) Area() float64 {
+    return r.width * r.height
+}
+
+func (r Rectangle) Perimeter() float64 {
+    return 2 * (r.width + r.height)
+}
+
+// 나쁜 예: 일관성 없고 불필요하게 긴 리시버 이름
+func (this Rectangle) Scale(factor float64) Rectangle {
+    return Rectangle{this.width * factor, this.height * factor}
+}
+
+func (rectangle Rectangle) Double() Rectangle {
+    return Rectangle{rectangle.width * 2, rectangle.height * 2}
+}
+```
+
+✅ **리시버 선택 가이드라인:**
+1. 값 리시버 사용 시기:
+   - 메서드가 리시버의 데이터를 수정하지 않을 때
+   - 구조체가 작은 경우 (기본 타입, 작은 구조체 등)
+   - 복사본이 필요한 경우
+
+2. 포인터 리시버 사용 시기:
+   - 메서드가 리시버의 데이터를 수정해야 할 때
+   - 구조체가 큰 경우 (불필요한 복사 방지)
+   - 일관성을 위해 (한 타입의 일부 메서드가 포인터 리시버를 필요로 할 때)
+
+```go
+// 값 리시버 예시
+type Point struct {
+    X, Y float64
+}
+
+func (p Point) Distance() float64 {
+    return math.Sqrt(p.X*p.X + p.Y*p.Y)
+}
+
+// 포인터 리시버 예시
+type Counter struct {
+    count int
+}
+
+func (c *Counter) Increment() {
+    c.count++
+}
+
+func main() {
+    // 값 리시버 사용
+    p := Point{3, 4}
+    fmt.Println(p.Distance()) // 5 출력
+
+    // 포인터 리시버 사용
+    c := &Counter{0}
+    c.Increment()
+    fmt.Println(c.count) // 1 출력
+}
+```
+
 ---
 
 ## **2️⃣ Value Receiver vs. Pointer Receiver**
-메서드는 **값 리시버(Value Receiver)** 또는 **포인터 리시버(Pointer Receiver)**로 정의할 수 있다.  
+메서드는 **값 리시버(Value Receiver)** 또는 **포인터 리시버(Pointer Receiver)** 로 정의할 수 있다.  
 ✅ **값 리시버는 데이터 복사본을 사용하고, 포인터 리시버는 원본 데이터를 참조한다.**  
 
 ```go
@@ -102,8 +200,8 @@ func main() {
     // 함수 호출
     area2 := CalculateArea(rect)
     
-    fmt.Println("메서드로 계산한 넓이:", area1)
-    fmt.Println("함수로 계산한 넓이:", area2)
+    fmt.Println("메서드로 계산한 넓이:", area1) // 메서드로 계산한 넓이: 50
+    fmt.Println("함수로 계산한 넓이:", area2) // 함수로 계산한 넓이: 50
 }
 ```
 
@@ -154,7 +252,7 @@ func main() {
 ```
 
 ✅ **Tip:**
-- 기본 타입(int, string 등)에 직접 메서드를 추가할 수 없음.
+- 기본 타입(`int`, `string` 등)에 직접 메서드를 추가할 수 없음.
 - 기본 타입을 기반으로 새로운 타입을 정의하고 그 타입에 메서드 추가 가능.
 - 이를 통해 기본 타입을 확장하여 새로운 기능 추가 가능.
 - 단, 새 타입과 기본 타입은 서로 다른 타입으로 취급됨.
