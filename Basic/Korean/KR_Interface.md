@@ -20,6 +20,35 @@ type Logger interface {
 - 인터페이스는 다형성(Polymorphism)을 구현하는 핵심 메커니즘.
 - Go의 인터페이스는 암시적(implicit)으로 구현됨.
 
+**Java vs Go 인터페이스 차이점**
+- Java는 명시적으로 `implements` 키워드를 사용하여 인터페이스 구현
+- Go는 명시적으로 `implements` 키워드를 사용하지 않음
+```java
+// Java에서의 구현
+interface Animal {
+    void makeSound();
+}
+
+class Dog implements Animal {  // implements 키워드 사용
+    public void makeSound() {
+        System.out.println("멍멍!");
+    }
+}
+```
+
+```go
+// Go에서의 구현
+type Animal interface {
+    makeSound()
+}
+
+type Dog struct {}  // implements 키워드 없음
+
+func (d Dog) makeSound() {  // 메서드만 구현하면 자동으로 인터페이스 구현
+    fmt.Println("멍멍!")
+}
+```
+
 ---
 
 ## **2️⃣ 인터페이스 구현**

@@ -40,12 +40,12 @@ type Person struct {
     Age  int
 }
 
-// (p Person)이 리시버입니다
+// (p Person)이 리시버이다
 func (p Person) Introduce() string {
     return fmt.Sprintf("제 이름은 %s이고, %d살입니다.", p.Name, p.Age)
 }
 
-// (p *Person)이 포인터 리시버입니다
+// (p *Person)이 포인터 리시버이다
 func (p *Person) Birthday() {
     p.Age++
 }
