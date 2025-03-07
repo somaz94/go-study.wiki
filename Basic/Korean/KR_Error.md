@@ -15,9 +15,9 @@ type error interface {
 
 ✅ **Tip:**
 - error는 Go의 내장 인터페이스로, 별도 import 없이 사용 가능.
-- Error() 메서드는 에러 메시지를 문자열로 반환.
+- `Error()` 메서드는 에러 메시지를 문자열로 반환.
 - 모든 에러 타입은 이 인터페이스를 구현해야 함.
-- nil error는 에러가 없음을 의미함.
+- `nil error` 는 에러가 없음을 의미함.
 
 ---
 
@@ -50,15 +50,15 @@ func main() {
 
 ✅ **Tip:**
 - Go 함수는 마지막 반환값으로 error를 반환하는 관례가 있음.
-- 항상 err != nil 체크를 통해 에러 발생 여부를 확인해야 함.
+- 항상 `err != nil` 체크를 통해 에러 발생 여부를 확인해야 함.
 - 에러 발생 시 일반적으로 추가 작업을 중단하고 에러를 처리하거나 상위로 전파.
-- 에러 메시지는 err.Error()로 문자열 형태로 얻을 수 있음.
+- 에러 메시지는 `err.Error()` 로 문자열 형태로 얻을 수 있음.
 
 ---
 
 ## **3️⃣ 에러 생성 방법**
 Go에서 에러를 생성하는 **여러 방법**이 있다.  
-✅ **errors.New()와 fmt.Errorf()가 가장 일반적인 방법이다.**  
+✅ **`errors.New()` 와 `fmt.Errorf()` 가 가장 일반적인 방법이다.**  
 
 ```go
 package main
@@ -104,9 +104,9 @@ func main() {
 ```
 
 ✅ **Tip:**
-- errors.New(): 간단한 에러 메시지로 에러 생성.
-- fmt.Errorf(): 포맷 문자열을 사용하여 변수를 포함한 에러 메시지 생성.
-- Go 1.13부터 fmt.Errorf()에 %w 포맷을 사용하여 에러를 래핑할 수 있음.
+- `errors.New()`: 간단한 에러 메시지로 에러 생성.
+- `fmt.Errorf()`: 포맷 문자열을 사용하여 변수를 포함한 에러 메시지 생성.
+- Go 1.13부터 `fmt.Errorf()` 에 `%w` 포맷을 사용하여 에러를 래핑할 수 있음.
 - 에러 메시지는 명확하고 구체적이어야 함.
 
 ---
@@ -181,9 +181,9 @@ func main() {
 ```
 
 ✅ **Tip:**
-- 커스텀 에러 타입은 Error() 메서드만 구현하면 됨.
+- 커스텀 에러 타입은 `Error()` 메서드만 구현하면 됨.
 - 구조체를 사용하여 에러 관련 추가 정보를 포함할 수 있음.
-- 타입 단언(Type Assertion)을 통해 커스텀 에러 타입의 필드에 접근 가능.
+- 타입 단언(`Type Assertion`)을 통해 커스텀 에러 타입의 필드에 접근 가능.
 - 에러 처리 시 타입에 따라 다른 로직을 적용할 수 있음.
 
 ---
@@ -300,7 +300,7 @@ func main() {
 
 ## **6️⃣ 에러 래핑(Wrapping)**
 Go 1.13부터 **에러 래핑** 기능이 추가되어 에러 체인을 만들 수 있다.  
-✅ **fmt.Errorf()와 %w 포맷을 사용하여 에러를 래핑한다.**  
+✅ **`fmt.Errorf()` 와 `%w` 포맷을 사용하여 에러를 래핑한다.**  
 
 ```go
 package main
@@ -380,9 +380,18 @@ func main() {
 ---
 
 ## **7️⃣ 패닉(Panic)과 복구(Recover)**
-Go에서 **패닉(Panic)**은 심각한 오류 상황에서 프로그램 실행을 중단시키는 메커니즘이다.  
-✅ **recover 함수를 사용하여 패닉에서 복구할 수 있다.**  
+Go에서 **패닉(Panic)** 은 심각한 오류 상황에서 프로그램 실행을 중단시키는 메커니즘이다.  
+✅ **`recover` 함수를 사용하여 패닉에서 복구할 수 있다.**  
 
+### 1. 패닉이 발생하는 경우
+1. 프로그래머가 명시적으로 `panic()` 호출
+2. 런타임 에러 발생 시:
+   - 배열 범위 초과 접근
+   - nil 포인터 참조
+   - 고루틴 스택 오버플로우
+   - 타입 변환 실패
+
+### 2. 기본 예제
 ```go
 package main
 
@@ -412,16 +421,109 @@ func main() {
     fmt.Println("10 / 2 =", safeDivide(10, 2))
     fmt.Println("10 / 0 =", safeDivide(10, 0))
     fmt.Println("프로그램이 계속 실행됩니다")
-    
-    // 복구되지 않는 패닉 예제
-    // 주석을 해제하면 프로그램이 종료됨
-    // panic("처리할 수 없는 심각한 오류 발생")
 }
 ```
 
-✅ **Tip:**
-- 패닉은 일반적인 에러 처리가 아닌 예외적인 상황에서만 사용해야 함.
-- defer 함수 내에서 recover()를 호출하여 패닉에서 복구 가능.
-- recover()는 패닉이 발생한 경우에만 패닉 값을 반환하고, 그렇지 않으면 nil 반환.
-- 복구 후에는 적절한 오류 처리나 기본값 반환 등의 조치가 필요함.
-- 패닉은 호출 스택을 거슬러 올라가며 모든 defer 함수를 실행함.
+### 3. 패닉 전파와 복구
+```go
+func level3() {
+    fmt.Println("Level 3 시작")
+    panic("level 3 패닉!")
+    fmt.Println("Level 3 종료") // 실행되지 않음
+}
+
+func level2() {
+    defer fmt.Println("Level 2 defer 실행")
+    fmt.Println("Level 2 시작")
+    level3()
+    fmt.Println("Level 2 종료") // 실행되지 않음
+}
+
+func level1() {
+    defer func() {
+        if r := recover(); r != nil {
+            fmt.Printf("패닉 복구: %v\n", r)
+        }
+        fmt.Println("Level 1 defer 실행")
+    }()
+    
+    fmt.Println("Level 1 시작")
+    level2()
+    fmt.Println("Level 1 종료") // 실행되지 않음
+}
+
+func main() {
+    fmt.Println("프로그램 시작")
+    level1()
+    fmt.Println("프로그램 정상 종료")
+}
+
+// 출력:
+// 프로그램 시작
+// Level 1 시작
+// Level 2 시작
+// Level 3 시작
+// Level 2 defer 실행
+// 패닉 복구: level 3 패닉!
+// Level 1 defer 실행
+// 프로그램 정상 종료
+```
+
+### 4. 패닉 복구 패턴
+```go
+func withRecover(f func()) (err error) {
+    defer func() {
+        if r := recover(); r != nil {
+            switch x := r.(type) {
+            case string:
+                err = fmt.Errorf("패닉 발생: %s", x)
+            case error:
+                err = x
+            default:
+                err = fmt.Errorf("알 수 없는 패닉: %v", r)
+            }
+        }
+    }()
+    
+    f()
+    return nil
+}
+
+func riskyFunction() {
+    // 위험한 작업 수행
+    panic("위험한 상황 발생!")
+}
+
+func main() {
+    if err := withRecover(riskyFunction); err != nil {
+        fmt.Println("에러 처리:", err)
+    }
+}
+```
+
+✅ **패닉과 복구의 주요 특징:**
+1. **패닉 발생 시 실행 순서**
+   - 현재 함수의 실행 중단
+   - defer 함수들이 스택 순서대로 실행
+   - 호출자로 패닉이 전파
+   - 최상위까지 전파되면 프로그램 종료
+
+2. **recover 함수의 특징**
+   - defer 함수 내에서만 유효
+   - 패닉이 없으면 nil 반환
+   - 패닉 발생 시 패닉 값 반환
+   - 패닉 상태를 정상 상태로 변경
+
+3. **사용 시 주의사항**
+   - 패닉은 예외적인 상황에서만 사용
+   - 일반적인 에러는 error 반환으로 처리
+   - recover는 적절한 범위에서 사용
+   - 복구 후 적절한 오류 처리 필요
+
+4. **활용 사례**
+   - 초기화 실패 시
+   - 치명적인 에러 발생 시
+   - 예상치 못한 상황 처리
+   - 테스트 환경에서의 에러 처리
+
+---
