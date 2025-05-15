@@ -1,4 +1,4 @@
-### 📌 Go 함수 정리 (Function)
+# Go 함수 정리 (Function)
 
 ---
 

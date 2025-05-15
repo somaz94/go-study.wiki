@@ -1,4 +1,4 @@
-### 📌 Go 패키지(Package) 개념 정리
+# Go 패키지(Package) 개념 정리
 
 ---
 

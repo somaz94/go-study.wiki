@@ -1,4 +1,4 @@
-### 📌 Go 제어문 정리 (if 문 & switch 문)
+# Go 제어문 정리 (if 문 & switch 문)
 
 ---
 

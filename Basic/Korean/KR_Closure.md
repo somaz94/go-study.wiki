@@ -1,4 +1,4 @@
-### 📌 Go 클로저 (Closure) 개념 정리
+# Go 클로저 (Closure) 개념 정리
 
 ---
 
