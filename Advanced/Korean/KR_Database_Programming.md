@@ -191,7 +191,7 @@ func main() {
 
 ---
 
-## **🔟 ORM 사용하기**
+## **2️⃣ ORM 사용하기**
 **ORM(Object-Relational Mapping)** 라이브러리를 사용하면 SQL 쿼리 없이 객체 지향적으로 데이터베이스를 다룰 수 있습니다.  
 ✅ **Go에서는 GORM, SQLBoiler, XORM 등 다양한 ORM 라이브러리를 사용할 수 있습니다.**  
 
@@ -422,7 +422,6 @@ func main() {
 - `AutoMigrate()`로 모델에 맞게 테이블을 자동 생성할 수 있습니다.
 - `Preload()`를 사용하여 관계된 데이터를 함께 로드할 수 있습니다.
 - GORM은 기본적으로 소프트 삭제를 지원합니다(`DeletedAt` 필드).
-- 트랜잭션을 사용하여 여러 작업을 원자적으로 처리할 수 있습니다.
 - 복잡한 쿼리는 Raw SQL이나 고급 쿼리 빌더를 사용할 수 있습니다.
 - 관계 정의(`has many`, `belongs to`, `many to many` 등)를 통해 객체 간 관계를 표현할 수 있습니다.
 - 콜백(`BeforeSave`, `AfterCreate` 등)을 사용하여 모델 라이프사이클에 훅을 추가할 수 있습니다.
@@ -432,7 +431,7 @@ func main() {
 
 <br/>
 
-## **1️⃣1️⃣ MySQL 데이터베이스 프로그래밍**
+## **3️⃣ MySQL 데이터베이스 프로그래밍**
 Go에서 **MySQL 데이터베이스**를 사용하는 방법을 자세히 알아봅시다.  
 ✅ **`database/sql` 패키지와 MySQL 드라이버를 함께 사용하여 데이터베이스 작업을 수행할 수 있습니다.**  
 
@@ -572,16 +571,12 @@ func main() {
 
 ✅ **Tip:**
 - MySQL 드라이버는 `github.com/go-sql-driver/mysql`를 사용합니다.
-- `sql.Open()`은 실제 연결을 확인하지 않으므로, `db.Ping()`으로 연결을 검증해야 합니다.
 - `QueryRow()`는 단일 행을 반환할 때, `Query()`는 여러 행을 반환할 때 사용합니다.
-- `rows.Close()`를 호출하지 않으면 연결이 누수될 수 있습니다.
-- `Prepare()`를 사용하면 SQL 인젝션을 방지하고 성능을 향상시킬 수 있습니다.
 - `LastInsertId()`로 새로 삽입된 행의 ID를 가져올 수 있습니다.
 - `RowsAffected()`로 영향받은 행 수를 확인할 수 있습니다.
 - 트랜잭션은 `Begin()`, `Commit()`, `Rollback()`을 사용하여 관리합니다.
-- `parseTime=true` 매개변수로 MySQL의 시간 값을 Go의 `time.Time`으로 자동 변환할 수 있습니다.
 
-## **2️⃣ MS SQL Server 데이터베이스 프로그래밍**
+## **4️⃣ MS SQL Server 데이터베이스 프로그래밍**
 Go에서 **Microsoft SQL Server**를 사용하는 방법을 알아봅시다.  
 ✅ **`database/sql` 패키지와 MSSQL 드라이버를 함께 사용하여 SQL Server 데이터베이스 작업을 수행할 수 있습니다.**  
 
