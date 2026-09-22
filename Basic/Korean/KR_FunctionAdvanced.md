@@ -212,7 +212,7 @@ func makeAdder(base int) func(int) int {
 **동작 흐름**
 - `makeAdder(10)`을 호출하면, `base`가 10인 함수를 반환함.
 - 반환된 함수는 `n`을 받아서 `base + n`을 계산하는 역할을 함.
-- 즉, 반환된 함수는 `n`을 10 더하는 역할을 가진 `Adder` 함수가 됨.
+- 즉, 반환된 함수는 `n`에 10을 더하는 `Adder` 함수가 됨.
 ```go
 adder := makeAdder(10)  // adder는 func(int) int 타입 함수가 됨
 fmt.Println(adder(5))   // 10 + 5 = 15 출력

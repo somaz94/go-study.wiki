@@ -329,15 +329,15 @@ func stopService() {
 
 ✅ **Tip:**
 - Windows 서비스는 백그라운드에서 실행되는 프로그램으로, 사용자 로그인 없이도 동작합니다.
-- 서비스는 Service Control Manager(SCM)에 의해 관리되며 시작, 중지, 일시 중지, 계속 등의 제어를 받습니다.
+- 서비스는 Service Control Manager(SCM)가 관리하며 시작, 중지, 일시 중지, 계속 등의 제어를 받습니다.
 - `golang.org/x/sys/windows/svc` 패키지를 사용하여 Go로 Windows 서비스를 구현할 수 있습니다.
 - 서비스 프로그램은 `svc.Handler` 인터페이스의 `Execute()` 메서드를 구현해야 합니다.
 - 서비스 설치/제거를 위해 `golang.org/x/sys/windows/svc/mgr` 패키지를 사용합니다.
 - 서비스 로깅을 위해 파일 로그나 Windows 이벤트 로그(`eventlog` 패키지)를 사용할 수 있습니다.
 - 디버그 모드(`debug.Run()`)를 사용하면 콘솔에서 서비스를 테스트할 수 있습니다.
-- 서비스 상태 변경은 `svc.Status` 채널을 통해 SCM에 알립니다.
-- 서비스 제어 요청은 `svc.ChangeRequest` 채널을 통해 수신합니다.
-- 서비스 프로그램은 명령행 인수를 통해 설치, 제거, 시작, 중지 등의 관리 기능을 제공할 수 있습니다.
+- 서비스 상태 변경은 `svc.Status` 채널로 SCM에 알립니다.
+- 서비스 제어 요청은 `svc.ChangeRequest` 채널로 수신합니다.
+- 서비스 프로그램은 명령행 인수로 설치, 제거, 시작, 중지 등의 관리 기능을 제공할 수 있습니다.
 - 서비스 설정에서 시작 유형(자동, 수동, 사용 안 함)을 지정할 수 있습니다.
 - 서비스 실행 계정을 LocalSystem, LocalService, NetworkService 또는 특정 사용자 계정으로 설정할 수 있습니다.
 - 서비스 종속성을 설정하여 다른 서비스가 먼저 시작되도록 할 수 있습니다.

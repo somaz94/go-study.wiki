@@ -75,7 +75,7 @@ func handleWebSocket(w http.ResponseWriter, r *http.Request) {
 
 ✅ **Tip:** 
 - WebSocket은 실시간 양방향 통신이 필요한 애플리케이션에 적합하다.
-- `gorilla/websocket` 라이브러리는 Go에서 WebSocket을 구현하는 가장 인기 있는 방법이다.
+- `gorilla/websocket`은 Go에서 WebSocket을 구현할 때 가장 널리 쓰이는 라이브러리다.
 - WebSocket 연결은 HTTP 핸드셰이크로 시작하여 WebSocket 프로토콜로 업그레이드된다.
 - 연결이 설정되면 클라이언트와 서버는 양방향으로 메시지를 교환할 수 있다.
 
@@ -764,7 +764,7 @@ func main() {
 ```
 
 ✅ **Tip:** 
-- 오리진 검사를 통해 허용된 도메인에서만 WebSocket 연결을 허용할 수 있다.
+- 오리진을 검사해 허용된 도메인의 WebSocket 연결만 받을 수 있다.
 - 토큰 기반 인증을 사용하여 인증된 사용자만 WebSocket에 접근할 수 있도록 한다.
 - 메시지를 HTML 이스케이프해 보내면 브라우저에 표시할 때 생기는 XSS 공격을 막을 수 있다.
 - HTTPS를 사용하여 WebSocket 통신을 암호화하는 것이 좋다 (WSS 프로토콜).

@@ -153,10 +153,10 @@ func (i Weekday) String() string {
 ```
 
 ✅ **Tip:** 
-- `stringer`는 열거형 상수에 대한 String() 메서드를 자동으로 생성한다.
-- `jsonenums`는 열거형 상수에 대한 JSON 마샬링/언마샬링 코드를 생성한다.
+- `stringer`는 열거형 상수의 String() 메서드를 자동으로 생성한다.
+- `jsonenums`는 열거형 상수의 JSON 마샬링/언마샬링 코드를 생성한다.
 - `goyacc`는 YACC 문법에서 Go 파서를 생성한다.
-- `mockgen`은 인터페이스에 대한 모의 객체를 생성한다.
+- `mockgen`은 인터페이스를 구현한 모의 객체를 생성한다.
 - 이러한 도구들은 `go install` 명령어로 설치할 수 있다.
 
 ---
