@@ -936,8 +936,6 @@ func serviceAHandler(w http.ResponseWriter, r *http.Request) {
 
 // 서비스 B 호출
 func callServiceB(ctx context.Context) {
-    trace := GetTraceInfo(ctx)
-    
     // 새 스팬 시작
     ctx, newTrace := StartSpan(ctx)
     

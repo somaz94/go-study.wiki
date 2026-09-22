@@ -11,6 +11,7 @@ import (
     "fmt"
     "html/template"
     "net/http"
+    "os/exec"
     "regexp"
     "strings"
     
@@ -277,7 +278,6 @@ func GenerateJWT(userID int, username, role string, secret []byte) (string, erro
         Role:     role,
         RegisteredClaims: jwt.RegisteredClaims{
             ExpiresAt: jwt.NewNumericDate(expirationTime),
-            IssuedAt:  jwt
             IssuedAt:  jwt.NewNumericDate(time.Now()),
             NotBefore: jwt.NewNumericDate(time.Now()),
             Issuer:    "my-app",
@@ -322,6 +322,13 @@ func VerifyJWT(tokenString string, secret []byte) (*Claims, error) {
     }
     
     return claims, nil
+}
+
+// 토큰 ID(jti)용 랜덤 식별자 생성
+func generateUUID() string {
+    b := make([]byte, 16)
+    rand.Read(b)
+    return fmt.Sprintf("%x-%x-%x-%x-%x", b[0:4], b[4:6], b[6:8], b[8:10], b[10:])
 }
 
 // 3. CSRF 방지
@@ -505,6 +512,7 @@ func main() {
     // 서버 시작
     fmt.Println("서버 시작: http://localhost:8080")
     // http.ListenAndServe(":8080", csrfProtected)
+    _ = csrfProtected // 실제 서버 실행 시 위 주석을 해제
 }
 ```
 
@@ -526,6 +534,8 @@ import (
     "fmt"
     "log"
     "net/http"
+    "strings"
+    "sync"
     "time"
 )
 

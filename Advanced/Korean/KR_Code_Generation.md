@@ -11,8 +11,6 @@ package main
 
 import (
     "fmt"
-    "os"
-    "os/exec"
 )
 
 //go:generate echo "코드 생성 시작"

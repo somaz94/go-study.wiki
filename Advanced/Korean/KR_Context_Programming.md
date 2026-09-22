@@ -416,6 +416,10 @@ func main() {
     
     // 컨텍스트 체인 테스트
     checkContext(cancelCtx)
+    
+    // 부모 컨텍스트 확인 (자식이 취소되어도 부모는 영향을 받지 않음)
+    checkParent("valueCtx", valueCtx)
+    checkParent("timeoutCtx", timeoutCtx)
 }
 
 func checkContext(ctx context.Context) {
@@ -428,46 +432,21 @@ func checkContext(ctx context.Context) {
     case <-time.After(5 * time.Second):
         fmt.Println("5초 타임아웃 발생")
     }
-    
-    // 부모 컨텍스트도 취소되었는지 확인
-    parent := ctx
-    for {
-        parent = getParentContext(parent)
-        if parent == nil {
-            break
-        }
-        
-        select {
-        case <-parent.Done():
-            fmt.Println("부모 컨텍스트도 취소됨")
-        default:
-            fmt.Println("부모 컨텍스트는 아직 활성 상태")
-        }
-    }
 }
 
-// 부모 컨텍스트 가져오기 (Go 1.15 이상에서는 context.WithoutCancel() 사용 가능)
-func getParentContext(ctx context.Context) context.Context {
-    if ctx == nil {
-        return nil
-    }
+// 부모 컨텍스트 상태 확인
+// context 패키지의 내부 타입(valueCtx, cancelCtx 등)은 비공개라 체인을 거슬러 올라갈 수 없으므로,
+// 부모 컨텍스트를 직접 참조해 확인한다
+func checkParent(name string, ctx context.Context) {
+    // 값은 자식 → 부모 방향으로만 검색되므로 timeoutCtx에서는 nil
+    fmt.Printf("%s 레벨: %v\n", name, ctx.Value("level"))
     
-    // 값 컨텍스트인 경우 부모 컨텍스트 가져오기
-    if vc, ok := ctx.(*context.valueCtx); ok {
-        return vc.Context
+    select {
+    case <-ctx.Done():
+        fmt.Printf("%s: 부모 컨텍스트도 취소됨\n", name)
+    default:
+        fmt.Printf("%s: 부모 컨텍스트는 아직 활성 상태\n", name)
     }
-    
-    // 취소 컨텍스트인 경우 부모 컨텍스트 가져오기
-    if cc, ok := ctx.(*context.cancelCtx); ok {
-        return cc.Context
-    }
-    
-    // 타임아웃 컨텍스트인 경우 부모 컨텍스트 가져오기
-    if tc, ok := ctx.(*context.timerCtx); ok {
-        return tc.Context
-    }
-    
-    return nil
 }
 ```
 
@@ -543,6 +522,7 @@ func main() {
     
     // 안티 패턴 예시
     badService := &BadService{ctx: ctx}  // 안티 패턴!
+    _ = badService
     
     // 좋은 패턴 예시
     goodService := &GoodService{}

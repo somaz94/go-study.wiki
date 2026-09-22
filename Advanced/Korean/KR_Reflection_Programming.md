@@ -918,6 +918,25 @@ func (c *Container) Resolve(target interface{}) error {
     return nil
 }
 
+// 의존성 주입 예제용 타입 (메서드는 함수 내부에 선언할 수 없으므로 패키지 수준에 정의)
+type Logger interface {
+    Log(message string)
+}
+
+type ConsoleLogger struct{}
+
+func (l *ConsoleLogger) Log(message string) {
+    fmt.Println("로그:", message)
+}
+
+type UserService struct {
+    Logger Logger `inject:""`
+}
+
+func (s *UserService) CreateUser(username string) {
+    s.Logger.Log(fmt.Sprintf("사용자 생성: %s", username))
+}
+
 // 예제 코드
 func main() {
     // 1. 유효성 검사 예제
@@ -950,25 +969,7 @@ func main() {
         fmt.Println("-", err)
     }
     
-    // 2. 의존성 주입 예제
-    type Logger interface {
-        Log(message string)
-    }
-    
-    type ConsoleLogger struct{}
-    
-    func (l *ConsoleLogger) Log(message string) {
-        fmt.Println("로그:", message)
-    }
-    
-    type UserService struct {
-        Logger Logger `inject:""`
-    }
-    
-    func (s *UserService) CreateUser(username string) {
-        s.Logger.Log(fmt.Sprintf("사용자 생성: %s", username))
-    }
-    
+    // 2. 의존성 주입 예제 (Logger, ConsoleLogger, UserService는 위에 정의)
     // 컨테이너 생성
     container := NewContainer()
     

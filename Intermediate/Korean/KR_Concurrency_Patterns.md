@@ -336,6 +336,7 @@ func isPrime(n int) bool {
 
 ```go
 import (
+    "context"
     "fmt"
     "sync"
     "time"
@@ -453,7 +454,7 @@ func semaphoreWithContext() {
 
 ```go
 import (
-    "errors"
+    "context"
     "fmt"
     "math/rand"
     "sync"

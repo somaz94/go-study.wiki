@@ -182,7 +182,7 @@ func main() {
 ✅ **Tip:**
 - `sql.Open()`은 실제로 연결을 확인하지 않으므로, `db.Ping()`으로 연결을 검증해야 합니다.
 - `defer db.Close()`로 리소스 누수를 방지합니다.
-- 준비된 문장(Prepared Statement)은 SQL 인젝션 공격을 방지하고 성능을 향상시킵니다.
+- prepared statement(준비된 SQL 문)는 SQL 인젝션 공격을 방지하고 성능을 향상시킵니다.
 - `rows.Close()`를 호출하지 않으면 연결이 누수될 수 있습니다.
 - `rows.Next()`와 `rows.Scan()`을 사용하여 결과 집합을 반복 처리합니다.
 - 트랜잭션을 사용하여 여러 작업을 원자적으로 처리할 수 있습니다.

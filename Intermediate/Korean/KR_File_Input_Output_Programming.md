@@ -167,7 +167,203 @@ func writeCSVFile(filename string) {
 
 // 텍스트 파일 읽기
 func readTextFile(filename string) {
-...(about 173 lines omitted)...
+    // 파일 열기
+    file, err := os.Open(filename)
+    if err != nil {
+        fmt.Printf("텍스트 파일 열기 실패: %v\n", err)
+        return
+    }
+    defer file.Close()
+    
+    fmt.Println("=== 텍스트 파일 읽기 ===")
+    
+    // 줄 단위로 읽기
+    scanner := bufio.NewScanner(file)
+    lineNum := 0
+    for scanner.Scan() {
+        lineNum++
+        fmt.Printf("%d: %s\n", lineNum, scanner.Text())
+    }
+    if err := scanner.Err(); err != nil {
+        fmt.Printf("텍스트 파일 읽기 실패: %v\n", err)
+    }
+    fmt.Println()
+}
+
+// 텍스트 파일 쓰기
+func writeTextFile(filename string) {
+    // 파일 생성
+    file, err := os.Create(filename)
+    if err != nil {
+        fmt.Printf("텍스트 파일 생성 실패: %v\n", err)
+        return
+    }
+    defer file.Close()
+    
+    // 버퍼링된 라이터 생성
+    writer := bufio.NewWriter(file)
+    defer writer.Flush()
+    
+    lines := []string{"첫 번째 줄", "두 번째 줄", "세 번째 줄"}
+    for _, line := range lines {
+        if _, err := writer.WriteString(line + "\n"); err != nil {
+            fmt.Printf("텍스트 쓰기 실패: %v\n", err)
+            return
+        }
+    }
+    
+    fmt.Printf("텍스트 파일 '%s'에 %d줄을 저장했습니다.\n\n", filename, len(lines))
+}
+
+// JSON 파일 읽기
+func readJSONFile(filename string) {
+    // 파일 전체 읽기
+    data, err := os.ReadFile(filename)
+    if err != nil {
+        fmt.Printf("JSON 파일 읽기 실패: %v\n", err)
+        return
+    }
+    
+    // JSON 디코딩
+    var products []Product
+    if err := json.Unmarshal(data, &products); err != nil {
+        fmt.Printf("JSON 디코딩 실패: %v\n", err)
+        return
+    }
+    
+    fmt.Println("=== JSON 파일 읽기 ===")
+    for _, product := range products {
+        fmt.Printf("  %s: %s (%.2f원, %d개)\n", product.ID, product.Name, product.Price, product.Quantity)
+    }
+    fmt.Println()
+}
+
+// JSON 파일 쓰기
+func writeJSONFile(filename string) {
+    products := []Product{
+        {ID: "P001", Name: "노트북", Price: 1200000, Quantity: 5},
+        {ID: "P002", Name: "스마트폰", Price: 800000, Quantity: 10},
+    }
+    
+    // 들여쓰기가 적용된 JSON 인코딩
+    data, err := json.MarshalIndent(products, "", "  ")
+    if err != nil {
+        fmt.Printf("JSON 인코딩 실패: %v\n", err)
+        return
+    }
+    
+    if err := os.WriteFile(filename, data, 0644); err != nil {
+        fmt.Printf("JSON 파일 쓰기 실패: %v\n", err)
+        return
+    }
+    
+    fmt.Printf("JSON 파일 '%s'에 %d개의 제품 정보를 저장했습니다.\n\n", filename, len(products))
+}
+
+// XML 루트 요소
+type ProductList struct {
+    XMLName  xml.Name  `xml:"products"`
+    Products []Product `xml:"product"`
+}
+
+// XML 파일 읽기
+func readXMLFile(filename string) {
+    data, err := os.ReadFile(filename)
+    if err != nil {
+        fmt.Printf("XML 파일 읽기 실패: %v\n", err)
+        return
+    }
+    
+    // XML 디코딩
+    var list ProductList
+    if err := xml.Unmarshal(data, &list); err != nil {
+        fmt.Printf("XML 디코딩 실패: %v\n", err)
+        return
+    }
+    
+    fmt.Println("=== XML 파일 읽기 ===")
+    for _, product := range list.Products {
+        fmt.Printf("  %s: %s (%.2f원, %d개)\n", product.ID, product.Name, product.Price, product.Quantity)
+    }
+    fmt.Println()
+}
+
+// XML 파일 쓰기
+func writeXMLFile(filename string) {
+    list := ProductList{
+        Products: []Product{
+            {ID: "P001", Name: "노트북", Price: 1200000, Quantity: 5},
+            {ID: "P002", Name: "스마트폰", Price: 800000, Quantity: 10},
+        },
+    }
+    
+    // 들여쓰기가 적용된 XML 인코딩
+    data, err := xml.MarshalIndent(list, "", "  ")
+    if err != nil {
+        fmt.Printf("XML 인코딩 실패: %v\n", err)
+        return
+    }
+    
+    // XML 헤더 추가
+    data = append([]byte(xml.Header), data...)
+    if err := os.WriteFile(filename, data, 0644); err != nil {
+        fmt.Printf("XML 파일 쓰기 실패: %v\n", err)
+        return
+    }
+    
+    fmt.Printf("XML 파일 '%s'에 %d개의 제품 정보를 저장했습니다.\n\n", filename, len(list.Products))
+}
+
+// 디렉토리 탐색
+func walkDirectory(root string) {
+    fmt.Println("=== 디렉토리 탐색 ===")
+    
+    err := filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
+        if err != nil {
+            return err
+        }
+        
+        // 숨김 디렉토리는 건너뛰기
+        if info.IsDir() && path != root && strings.HasPrefix(info.Name(), ".") {
+            return filepath.SkipDir
+        }
+        
+        if !info.IsDir() {
+            fmt.Printf("  %s (%d 바이트)\n", path, info.Size())
+        }
+        return nil
+    })
+    if err != nil {
+        fmt.Printf("디렉토리 탐색 실패: %v\n", err)
+    }
+    fmt.Println()
+}
+
+// 파일 복사
+func copyFile(src, dst string) {
+    // 원본 파일 열기
+    source, err := os.Open(src)
+    if err != nil {
+        fmt.Printf("원본 파일 열기 실패: %v\n", err)
+        return
+    }
+    defer source.Close()
+    
+    // 대상 파일 생성
+    destination, err := os.Create(dst)
+    if err != nil {
+        fmt.Printf("대상 파일 생성 실패: %v\n", err)
+        return
+    }
+    defer destination.Close()
+    
+    // 내용 복사
+    written, err := io.Copy(destination, source)
+    if err != nil {
+        fmt.Printf("파일 복사 실패: %v\n", err)
+        return
+    }
+    
     fmt.Printf("파일 '%s'에서 '%s'로 복사 완료 (%d 바이트)\n\n", src, dst, written)
 }
 ```

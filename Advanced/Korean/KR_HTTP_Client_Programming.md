@@ -13,7 +13,6 @@ import (
     "fmt"
     "io"
     "net/http"
-    "time"
 )
 
 func main() {
@@ -168,7 +167,7 @@ func main() {
     defer formResp.Body.Close()
     
     formBody, _ := io.ReadAll(formResp.Body)
-    fmt.Println("폼 POST 응답:", string(formBody[:300]), "...\n")
+    fmt.Printf("폼 POST 응답: %s ...\n\n", string(formBody[:300]))
     
     // 2. JSON 데이터 POST 요청
     user := User{
@@ -199,7 +198,7 @@ func main() {
     defer jsonResp.Body.Close()
     
     jsonBody, _ := io.ReadAll(jsonResp.Body)
-    fmt.Println("JSON POST 응답:", string(jsonBody[:300]), "...\n")
+    fmt.Printf("JSON POST 응답: %s ...\n\n", string(jsonBody[:300]))
     
     // 3. 일반 텍스트 POST 요청
     textData := "Hello, this is plain text data"
@@ -212,7 +211,7 @@ func main() {
     defer textResp.Body.Close()
     
     textBody, _ := io.ReadAll(textResp.Body)
-    fmt.Println("텍스트 POST 응답:", string(textBody[:300]), "...\n")
+    fmt.Printf("텍스트 POST 응답: %s ...\n\n", string(textBody[:300]))
     
     // 4. XML 데이터 POST 요청
     xmlData := `<?xml version="1.0" encoding="UTF-8"?>
@@ -335,6 +334,7 @@ func main() {
             Proxy: http.ProxyURL(proxyURL),
         },
     }
+    _ = proxyClient // 실제 요청 시 proxyClient.Get(...) 형태로 사용
     
     fmt.Println("\n프록시 클라이언트 생성 완료 (실제 요청은 실행하지 않음)")
 }

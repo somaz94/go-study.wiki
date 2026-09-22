@@ -14,7 +14,6 @@ import (
     "encoding/base64"
     "fmt"
     "log"
-    "mime/multipart"
     "net/smtp"
     "os"
     "path/filepath"

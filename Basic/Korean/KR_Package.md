@@ -268,6 +268,7 @@ func GetUser(id int) string {
 ```go
 import (
     "database/sql"                        // 표준 SQL 인터페이스
+    "fmt"
     mysql "github.com/go-sql-driver/mysql"    // MySQL 드라이버를 'mysql'로 alias
     _ "github.com/lib/pq"                     // PostgreSQL 드라이버 등록 (blank import)
 )

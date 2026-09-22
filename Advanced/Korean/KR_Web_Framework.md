@@ -79,6 +79,7 @@ func getUsers(c *gin.Context) {
 // ID로 사용자 조회 핸들러
 func getUserByID(c *gin.Context) {
     id := c.Param("id")
+    _ = id
     
     // 실제 구현에서는 ID를 파싱하고 데이터베이스에서 조회
     // 예시 코드이므로 간단히 처리

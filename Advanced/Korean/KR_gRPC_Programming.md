@@ -419,11 +419,14 @@ func tlsClient() {
     // 클라이언트 생성 및 RPC 호출
     // ...
 }
+```
 
+```go
 // JWT 인증 구현
 import (
     "context"
     "fmt"
+    "log"
     "time"
     
     "github.com/golang-jwt/jwt"
@@ -507,6 +510,7 @@ func main() {
     
     // 서비스 등록 및 서버 시작
     // ...
+    _ = s
 }
 
 // 클라이언트에서 토큰 사용
