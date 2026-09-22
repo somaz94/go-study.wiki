@@ -208,11 +208,7 @@ static void callGoFunction(int value) {
 }
 */
 import "C"
-import (
-    "fmt"
-    "runtime"
-    "unsafe"
-)
+import "fmt"
 
 //export goCallback
 func goCallback(value C.int) {
@@ -222,17 +218,14 @@ func goCallback(value C.int) {
 func main() {
     // C 함수를 통해 Go 콜백 호출
     C.callGoFunction(C.int(42))
-    
-    // 가비지 컬렉션이 콜백 함수를 회수하지 않도록 보장
-    runtime.KeepAlive(goCallback)
 }
 ```
 
 ✅ **Tip:** 
 - Go 콜백 함수는 `//export` 주석으로 내보내야 한다.
 - 콜백 함수는 C에서 호출 가능한 타입만 사용해야 한다.
-- `runtime.KeepAlive()`를 사용하여 가비지 컬렉션 문제를 방지한다.
-- 복잡한 콜백은 컨텍스트 포인터를 사용하여 상태를 전달할 수 있다.
+- `//export`로 내보낸 Go 함수는 가비지 컬렉션 대상이 아니므로 `runtime.KeepAlive()`가 필요 없다.
+- C 코드는 Go 포인터를 보관하면 안 되므로, 콜백에 상태를 전달할 때는 Go 1.17부터 제공되는 `runtime/cgo.Handle`을 사용한다.
 
 ---
 
@@ -275,6 +268,9 @@ func main() {
 다양한 운영체제와 아키텍처에 대응하는 Cgo 코드를 작성하는 방법을 알아보자.
 
 ```go
+// Go 빌드 태그를 사용한 조건부 컴파일
+//go:build windows
+
 package main
 
 /*
@@ -302,9 +298,6 @@ import (
     "fmt"
     "runtime"
 )
-
-// Go 빌드 태그를 사용한 조건부 컴파일
-// +build windows
 
 func init() {
     fmt.Println("Windows용 Go 코드 초기화")
@@ -334,7 +327,7 @@ func main() {
 ✅ **Tip:** 
 - C 코드에서는 전처리기 지시문(`#ifdef`, `#elif` 등)으로 플랫폼 분기를 처리한다.
 - Go 코드에서는 `runtime.GOOS`와 `runtime.GOARCH`로 플랫폼을 확인할 수 있다.
-- 빌드 태그(`// +build`)를 사용하여 특정 플랫폼용 코드를 컴파일할 수 있다.
+- 빌드 태그(`//go:build`)를 사용하여 특정 플랫폼용 코드를 컴파일할 수 있다. `// +build`는 Go 1.17 이전 형식이다.
 - 플랫폼별 코드는 별도 파일로 분리하는 것이 좋다 (예: `file_windows.go`, `file_linux.go`).
 
 ---
@@ -418,7 +411,7 @@ func main() {
 ```
 
 ✅ **Tip:** 
-- Cgo 호출은 순수 Go 코드보다 약 10-100배 느릴 수 있다.
+- Cgo 호출은 호출마다 고정 오버헤드가 있어 짧은 함수를 자주 호출하면 느려질 수 있다.
 - 성능이 중요한 경우 Cgo 호출 횟수를 최소화해야 한다.
 - C 메모리는 Go의 가비지 컬렉터가 관리하지 않으므로 수동으로 해제해야 한다.
 - C 라이브러리가 스레드 안전하지 않을 수 있으므로 뮤텍스로 보호해야 한다.

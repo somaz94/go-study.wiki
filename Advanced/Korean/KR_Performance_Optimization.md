@@ -73,8 +73,8 @@ go tool pprof http://localhost:6060/debug/pprof/mutex
 - `net/http/pprof` 패키지를 임포트하면 HTTP 서버에 프로파일링 엔드포인트가 자동으로 추가된다.
 - CPU 프로파일은 CPU 사용량이 많은 함수를 식별하는 데 도움이 된다.
 - 메모리 프로파일은 메모리 할당이 많은 함수를 식별하는 데 도움이 된다.
-- 블록 프로파일은 고루틴 블로킹이 발생하는 위치를 식별하는 데 도움이 된다.
-- 뮤텍스 프로파일은 경합이 심한 뮤텍스를 식별하는 데 도움이 된다.
+- 블록 프로파일은 고루틴 블로킹이 발생하는 위치를 식별하는 데 도움이 된다. 단, `runtime.SetBlockProfileRate`로 수집을 켜야 하며 그렇지 않으면 `/debug/pprof/block`은 비어 있다.
+- 뮤텍스 프로파일은 경합이 심한 뮤텍스를 식별하는 데 도움이 된다. 단, `runtime.SetMutexProfileFraction`으로 수집을 켜야 하며 그렇지 않으면 `/debug/pprof/mutex`는 비어 있다.
 
 ---
 
@@ -181,7 +181,7 @@ benchstat old.txt new.txt
 
 ✅ **Tip:** 
 - 벤치마크 함수는 `Benchmark` 접두사로 시작하고 `*testing.B` 매개변수를 받아야 한다.
-- `b.N`은 벤치마크 실행 횟수로, Go가 안정적인 결과를 얻을 때까지 자동으로 조정된다.
+- `b.N`은 벤치마크 반복 횟수로, 실행 시간이 `-benchtime`(기본 1초)에 이를 때까지 Go가 자동으로 늘린다.
 - `-benchmem` 플래그를 사용하여 메모리 할당 통계를 확인할 수 있다.
 - `b.RunParallel`을 사용하여 병렬 실행 성능을 측정할 수 있다.
 - `benchstat` 도구를 사용하여 서로 다른 벤치마크 결과를 비교할 수 있다.

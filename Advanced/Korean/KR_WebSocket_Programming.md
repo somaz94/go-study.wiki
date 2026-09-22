@@ -595,7 +595,7 @@ func main() {
 ✅ **Tip:** 
 - 연결 관리자를 사용하여 모든 WebSocket 연결을 추적하고 관리할 수 있다.
 - 핑-퐁 메시지를 사용하여 연결 상태를 확인하고 끊어진 연결을 감지할 수 있다.
-- 읽기/쓰기 데드라인을 설정하여 비활성 연결을 관리할 수 있다.
+- 읽기 데드라인을 설정하여 비활성 연결을 관리할 수 있다.
 - 뮤텍스를 사용하여 연결 맵에 대한 동시 접근을 제어한다.
 - 브로드캐스트 기능을 사용하여 모든 클라이언트에 메시지를 전송할 수 있다.
 
@@ -609,9 +609,10 @@ import (
     "crypto/rand"
     "encoding/base64"
     "fmt"
+    "html"
     "log"
     "net/http"
-    "strings"
+    "sync"
     "time"
     
     "github.com/gorilla/websocket"
@@ -654,20 +655,24 @@ func generateToken() (string, error) {
     return base64.StdEncoding.EncodeToString(b), nil
 }
 
-// 토큰 저장소
-var tokens = make(map[string]time.Time)
+// 토큰 저장소 (여러 핸들러 고루틴이 동시에 접근하므로 뮤텍스로 보호)
+var (
+    tokensMu sync.Mutex
+    tokens   = make(map[string]time.Time)
+)
 
-// 토큰 검증 함수
-func validateToken(token string) bool {
-    if expiry, exists := tokens[token]; exists {
-        // 토큰 만료 확인
-        if time.Now().Before(expiry) {
-            return true
-        }
-        // 만료된 토큰 삭제
-        delete(tokens, token)
+// 토큰 검증 후 즉시 삭제 (일회용 토큰)
+// 검증과 삭제를 한 번의 잠금 안에서 처리해야 같은 토큰으로 동시에 두 번 연결하지 못한다.
+func consumeToken(token string) bool {
+    tokensMu.Lock()
+    defer tokensMu.Unlock()
+
+    expiry, exists := tokens[token]
+    if !exists {
+        return false
     }
-    return false
+    delete(tokens, token)
+    return time.Now().Before(expiry)
 }
 
 // 토큰 발급 핸들러
@@ -686,7 +691,9 @@ func handleTokenIssue(w http.ResponseWriter, r *http.Request) {
     }
     
     // 토큰 저장 (30분 유효)
+    tokensMu.Lock()
     tokens[token] = time.Now().Add(30 * time.Minute)
+    tokensMu.Unlock()
     
     // 토큰 반환
     w.Header().Set("Content-Type", "application/json")
@@ -702,7 +709,7 @@ func handleSecureWebSocket(w http.ResponseWriter, r *http.Request) {
         return
     }
     
-    if !validateToken(token) {
+    if !consumeToken(token) {
         http.Error(w, "Invalid or expired token", http.StatusUnauthorized)
         return
     }
@@ -717,9 +724,6 @@ func handleSecureWebSocket(w http.ResponseWriter, r *http.Request) {
     
     log.Println("보안 WebSocket 연결 설정됨")
     
-    // 연결 설정 후 토큰 삭제 (일회용 토큰)
-    delete(tokens, token)
-    
     // 메시지 처리
     for {
         messageType, message, err := conn.ReadMessage()
@@ -728,7 +732,7 @@ func handleSecureWebSocket(w http.ResponseWriter, r *http.Request) {
             break
         }
         
-        // XSS 방지를 위한 메시지 필터링
+        // XSS 방지를 위한 HTML 이스케이프
         filteredMessage := filterMessage(string(message))
         
         // 응답 전송
@@ -740,16 +744,10 @@ func handleSecureWebSocket(w http.ResponseWriter, r *http.Request) {
 }
 
 // 메시지 필터링 함수 (XSS 방지)
+// 특정 단어를 지우는 방식은 우회되기 쉽고 "description" 같은 정상 단어까지 깨뜨리므로,
+// <, >, &, ', " 를 HTML 엔티티로 바꾸는 이스케이프를 사용한다.
 func filterMessage(message string) string {
-    // HTML 태그 제거
-    message = strings.ReplaceAll(message, "<", "&lt;")
-    message = strings.ReplaceAll(message, ">", "&gt;")
-    
-    // 스크립트 키워드 필터링
-    message = strings.ReplaceAll(message, "javascript:", "")
-    message = strings.ReplaceAll(message, "script", "")
-    
-    return message
+    return html.EscapeString(message)
 }
 
 func main() {
@@ -768,6 +766,6 @@ func main() {
 ✅ **Tip:** 
 - 오리진 검사를 통해 허용된 도메인에서만 WebSocket 연결을 허용할 수 있다.
 - 토큰 기반 인증을 사용하여 인증된 사용자만 WebSocket에 접근할 수 있도록 한다.
-- 메시지 필터링을 통해 XSS 공격을 방지할 수 있다.
+- 메시지를 HTML 이스케이프해 보내면 브라우저에 표시할 때 생기는 XSS 공격을 막을 수 있다.
 - HTTPS를 사용하여 WebSocket 통신을 암호화하는 것이 좋다 (WSS 프로토콜).
-- 일회용 토큰을 사용하여 재사용 공격을 방지할 수 있다.
+- 일회용 토큰을 사용하여 재전송 공격(replay attack)을 방지할 수 있다.

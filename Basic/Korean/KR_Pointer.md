@@ -193,7 +193,7 @@ var f float64 = 3.14
 pi := &i  // int 포인터
 // pf := (*float64)(pi) // 컴파일 에러: cannot convert pi (type *int) to type *float64
 
-// 3. 안전한 포인터 변환 (unsafe 패키지 사용)
+// 3. unsafe를 이용한 포인터 변환 (타입 안전성 보장 없음)
 import "unsafe"
 pf := (*float64)(unsafe.Pointer(pi)) // unsafe 패키지 사용 시 가능 (권장되지 않음)
 

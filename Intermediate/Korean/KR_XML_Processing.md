@@ -3,8 +3,8 @@
 ---
 
 ## **1️⃣ XML 처리**
-Go에서 **XML(eXtensible Markup Language)** 데이터를 다루는 방법을 알아보자.  
-✅ **`encoding/xml` 패키지를 사용하여 XML 인코딩 및 디코딩을 효과적으로 처리할 수 있다.**  
+Go에서 **XML(eXtensible Markup Language)** 데이터를 다루는 방법을 알아봅시다.  
+✅ **`encoding/xml` 패키지를 사용하여 XML 인코딩 및 디코딩을 효과적으로 처리할 수 있습니다.**  
 
 ```go
 package main
@@ -12,7 +12,6 @@ package main
 import (
     "encoding/xml"
     "fmt"
-    "io/ioutil"
     "os"
     "strings"
 )
@@ -130,7 +129,7 @@ func main() {
     libraryXML = append([]byte(xml.Header), libraryXML...)
     
     tempFile := "library.xml"
-    err = ioutil.WriteFile(tempFile, libraryXML, 0644)
+    err = os.WriteFile(tempFile, libraryXML, 0644)
     if err != nil {
         fmt.Println("파일 저장 오류:", err)
     } else {
@@ -138,7 +137,7 @@ func main() {
     }
     
     // XML 파일 읽기
-    fileData, err := ioutil.ReadFile(tempFile)
+    fileData, err := os.ReadFile(tempFile)
     if err != nil {
         fmt.Println("파일 읽기 오류:", err)
         return
@@ -197,4 +196,4 @@ func main() {
 - `omitempty` 옵션을 사용하면 해당 필드가 비어있을 때 XML에서 생략됩니다.
 - `xml.NewEncoder()`와 `xml.NewDecoder()`는 스트림 기반 XML 처리에 유용합니다.
 - 대용량 XML 처리 시 스트림 기반 API를 사용하면 메모리 효율성이 높아집니다.
-- XML 네임스페이스도 지원하며, `xml:"ns:name"` 형식으로 지정할 수 있습니다.
+- XML 네임스페이스도 지원하며, `xml:"네임스페이스URL 이름"`처럼 공백으로 구분한 형식으로 지정할 수 있습니다.

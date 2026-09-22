@@ -55,7 +55,7 @@ package main
 
 import (
     "encoding/json"
-    "io/ioutil"
+    "os"
 )
 
 type DataRecord struct {
@@ -66,7 +66,7 @@ type DataRecord struct {
 
 // JSON 파일 읽기
 func ReadJSON(filename string) ([]DataRecord, error) {
-    data, err := ioutil.ReadFile(filename)
+    data, err := os.ReadFile(filename)
     if err != nil {
         return nil, err
     }
@@ -86,7 +86,7 @@ func WriteJSON(filename string, records []DataRecord) error {
         return err
     }
 
-    return ioutil.WriteFile(filename, data, 0644)
+    return os.WriteFile(filename, data, 0644)
 }
 ```
 
@@ -229,7 +229,7 @@ func (p *DataPipeline) Execute(data []DataRecord) []DataRecord {
 - 에러 처리 철저
 - 고루틴 적절히 활용
 - 데이터 유효성 검증
-- 타입 안정성 확보
+- 타입 안전성 확보
 - 캐싱 전략 수립
 - 로깅 구현
 - 벤치마크 테스트

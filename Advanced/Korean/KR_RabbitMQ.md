@@ -291,7 +291,7 @@ func (eb *EventBus) Subscribe(eventType string, handler func([]byte) error) erro
 - 연결 관리
 - 채널 재사용
 - 메시지 지속성
-- 오류 처리
+- 에러 처리
 - 재시도 전략
 - 배치 처리
 - 모니터링

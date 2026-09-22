@@ -3,8 +3,8 @@
 ---
 
 ## **1️⃣ 데이터베이스 프로그래밍**
-Go에서 **데이터베이스 작업**을 수행하는 방법을 알아보자.  
-✅ **`database/sql` 패키지와 다양한 ORM 라이브러리를 사용하여 데이터베이스를 효과적으로 다룰 수 있다.**  
+Go에서 **데이터베이스 작업**을 수행하는 방법을 알아봅시다.  
+✅ **`database/sql` 패키지와 다양한 ORM 라이브러리를 사용하여 데이터베이스를 효과적으로 다룰 수 있습니다.**  
 
 ```go
 package main
@@ -186,14 +186,14 @@ func main() {
 - `rows.Close()`를 호출하지 않으면 연결이 누수될 수 있습니다.
 - `rows.Next()`와 `rows.Scan()`을 사용하여 결과 집합을 반복 처리합니다.
 - 트랜잭션을 사용하여 여러 작업을 원자적으로 처리할 수 있습니다.
-- `parseTime=true` 파라미터로 MySQL의 시간 값을 Go의 `time.Time`으로 자동 변환할 수 있습니다.
+- `parseTime=true` 매개변수로 MySQL의 시간 값을 Go의 `time.Time`으로 자동 변환할 수 있습니다.
 - 연결 풀 설정(`SetMaxOpenConns`, `SetMaxIdleConns`, `SetConnMaxLifetime`)은 성능에 중요합니다.
 
 ---
 
 ## **🔟 ORM 사용하기**
-**ORM(Object-Relational Mapping)** 라이브러리를 사용하면 SQL 쿼리 없이 객체 지향적으로 데이터베이스를 다룰 수 있다.  
-✅ **Go에서는 GORM, SQLBoiler, XORM 등 다양한 ORM 라이브러리를 사용할 수 있다.**  
+**ORM(Object-Relational Mapping)** 라이브러리를 사용하면 SQL 쿼리 없이 객체 지향적으로 데이터베이스를 다룰 수 있습니다.  
+✅ **Go에서는 GORM, SQLBoiler, XORM 등 다양한 ORM 라이브러리를 사용할 수 있습니다.**  
 
 ```go
 package main
@@ -433,8 +433,8 @@ func main() {
 <br/>
 
 ## **1️⃣1️⃣ MySQL 데이터베이스 프로그래밍**
-Go에서 **MySQL 데이터베이스**를 사용하는 방법을 자세히 알아보자.  
-✅ **`database/sql` 패키지와 MySQL 드라이버를 함께 사용하여 데이터베이스 작업을 수행할 수 있다.**  
+Go에서 **MySQL 데이터베이스**를 사용하는 방법을 자세히 알아봅시다.  
+✅ **`database/sql` 패키지와 MySQL 드라이버를 함께 사용하여 데이터베이스 작업을 수행할 수 있습니다.**  
 
 ```go
 package main
@@ -579,11 +579,11 @@ func main() {
 - `LastInsertId()`로 새로 삽입된 행의 ID를 가져올 수 있습니다.
 - `RowsAffected()`로 영향받은 행 수를 확인할 수 있습니다.
 - 트랜잭션은 `Begin()`, `Commit()`, `Rollback()`을 사용하여 관리합니다.
-- `parseTime=true` 파라미터로 MySQL의 시간 값을 Go의 `time.Time`으로 자동 변환할 수 있습니다.
+- `parseTime=true` 매개변수로 MySQL의 시간 값을 Go의 `time.Time`으로 자동 변환할 수 있습니다.
 
 ## **2️⃣ MS SQL Server 데이터베이스 프로그래밍**
-Go에서 **Microsoft SQL Server**를 사용하는 방법을 알아보자.  
-✅ **`database/sql` 패키지와 MSSQL 드라이버를 함께 사용하여 SQL Server 데이터베이스 작업을 수행할 수 있다.**  
+Go에서 **Microsoft SQL Server**를 사용하는 방법을 알아봅시다.  
+✅ **`database/sql` 패키지와 MSSQL 드라이버를 함께 사용하여 SQL Server 데이터베이스 작업을 수행할 수 있습니다.**  
 
 ```go
 package main
@@ -592,7 +592,7 @@ import (
     "database/sql"
     "fmt"
     "log"
-    _ "github.com/denisenkom/go-mssqldb" // MSSQL 드라이버
+    _ "github.com/microsoft/go-mssqldb" // MSSQL 드라이버
 )
 
 func main() {
@@ -732,8 +732,8 @@ func main() {
 ```
 
 ✅ **Tip:**
-- MSSQL 드라이버는 `github.com/denisenkom/go-mssqldb`를 사용합니다.
-- SQL Server에서는 파라미터를 `@p1`, `@p2` 형식으로 사용합니다.
+- MSSQL 드라이버는 `github.com/microsoft/go-mssqldb`를 사용합니다.
+- SQL Server에서는 매개변수를 `@p1`, `@p2` 형식으로 사용합니다.
 - `IDENTITY` 열은 자동 증가하는 기본 키를 정의합니다.
 - `NVARCHAR`는 유니코드 문자열을 저장하는 데 사용됩니다.
 - `MONEY` 데이터 타입은 통화 값을 저장하는 데 적합합니다.

@@ -30,12 +30,12 @@ package main
 
 import (
     "fmt"
-    "io/ioutil"
+    "os"
 )
 
 func main() {
     // 파일 읽기 시도
-    data, err := ioutil.ReadFile("config.json")
+    data, err := os.ReadFile("config.json")
     
     // 에러 체크
     if err != nil {
@@ -197,7 +197,6 @@ package main
 
 import (
     "fmt"
-    "io/ioutil"
     "os"
 )
 
@@ -380,16 +379,16 @@ func main() {
 ---
 
 ## **7️⃣ 패닉(Panic)과 복구(Recover)**
-Go에서 **패닉(Panic)** 은 심각한 오류 상황에서 프로그램 실행을 중단시키는 메커니즘이다.  
+Go에서 **패닉(Panic)** 은 심각한 에러 상황에서 프로그램 실행을 중단시키는 메커니즘이다.  
 ✅ **`recover` 함수를 사용하여 패닉에서 복구할 수 있다.**  
 
 ### 1. 패닉이 발생하는 경우
 1. 프로그래머가 명시적으로 `panic()` 호출
 2. 런타임 에러 발생 시:
    - 배열 범위 초과 접근
-   - nil 포인터 참조
-   - 고루틴 스택 오버플로우
-   - 타입 변환 실패
+   - nil 포인터 역참조
+   - 고루틴 스택 오버플로우 (단, recover로 복구할 수 없는 fatal error)
+   - 타입 단언 실패
 
 ### 2. 기본 예제
 ```go
@@ -518,7 +517,7 @@ func main() {
    - 패닉은 예외적인 상황에서만 사용
    - 일반적인 에러는 error 반환으로 처리
    - recover는 적절한 범위에서 사용
-   - 복구 후 적절한 오류 처리 필요
+   - 복구 후 적절한 에러 처리 필요
 
 4. **활용 사례**
    - 초기화 실패 시

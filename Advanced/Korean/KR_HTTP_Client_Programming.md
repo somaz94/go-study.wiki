@@ -3,15 +3,15 @@
 ---
 
 ## **1️⃣ 기본 HTTP GET 요청**
-Go의 **`net/http` 패키지**는 HTTP 클라이언트 및 서버 기능을 제공한다.  
-✅ **`http.Get()` 함수로 간단하게 웹 리소스를 가져올 수 있다.**  
+Go의 **`net/http` 패키지**는 HTTP 클라이언트 및 서버 기능을 제공합니다.  
+✅ **`http.Get()` 함수로 간단하게 웹 리소스를 가져올 수 있습니다.**  
 
 ```go
 package main
 
 import (
     "fmt"
-    "io/ioutil"
+    "io"
     "net/http"
     "time"
 )
@@ -33,7 +33,7 @@ func main() {
     fmt.Println("Content-Type:", resp.Header.Get("Content-Type"))
     
     // 응답 본문 읽기
-    body, err := ioutil.ReadAll(resp.Body)
+    body, err := io.ReadAll(resp.Body)
     if err != nil {
         fmt.Println("응답 읽기 오류:", err)
         return
@@ -53,21 +53,21 @@ func main() {
 - `defer resp.Body.Close()`로 리소스 누수를 방지합니다.
 - `resp.StatusCode`로 HTTP 상태 코드를 확인할 수 있습니다.
 - `resp.Header`로 응답 헤더에 접근할 수 있습니다.
-- `ioutil.ReadAll()`로 응답 본문 전체를 읽을 수 있습니다.
+- `io.ReadAll()`로 응답 본문 전체를 읽을 수 있습니다.
 - 대용량 응답은 스트리밍 방식으로 처리하는 것이 좋습니다.
 
 ---
 
 ## **2️⃣ 커스텀 HTTP 요청 생성**
-**커스텀 HTTP 요청**을 생성하여 헤더 추가, 타임아웃 설정 등 세밀한 제어가 가능하다.  
-✅ **`http.NewRequest()`와 `http.Client`를 사용하여 요청을 커스터마이징할 수 있다.**  
+**커스텀 HTTP 요청**을 생성하여 헤더 추가, 타임아웃 설정 등 세밀한 제어가 가능합니다.  
+✅ **`http.NewRequest()`와 `http.Client`를 사용하여 요청을 커스터마이징할 수 있습니다.**  
 
 ```go
 package main
 
 import (
     "fmt"
-    "io/ioutil"
+    "io"
     "net/http"
     "time"
 )
@@ -106,7 +106,7 @@ func main() {
     }
     
     // 응답 본문 읽기
-    body, err := ioutil.ReadAll(resp.Body)
+    body, err := io.ReadAll(resp.Body)
     if err != nil {
         fmt.Println("응답 읽기 오류:", err)
         return
@@ -132,8 +132,8 @@ func main() {
 ---
 
 ## **3️⃣ HTTP POST 요청**
-**HTTP POST 요청**을 통해 서버에 데이터를 전송할 수 있다.  
-✅ **폼 데이터, JSON, 파일 등 다양한 형식의 데이터를 전송할 수 있다.**  
+**HTTP POST 요청**을 통해 서버에 데이터를 전송할 수 있습니다.  
+✅ **폼 데이터, JSON, 파일 등 다양한 형식의 데이터를 전송할 수 있습니다.**  
 
 ```go
 package main
@@ -142,7 +142,7 @@ import (
     "bytes"
     "encoding/json"
     "fmt"
-    "io/ioutil"
+    "io"
     "net/http"
     "net/url"
     "strings"
@@ -167,7 +167,7 @@ func main() {
     }
     defer formResp.Body.Close()
     
-    formBody, _ := ioutil.ReadAll(formResp.Body)
+    formBody, _ := io.ReadAll(formResp.Body)
     fmt.Println("폼 POST 응답:", string(formBody[:300]), "...\n")
     
     // 2. JSON 데이터 POST 요청
@@ -198,7 +198,7 @@ func main() {
     }
     defer jsonResp.Body.Close()
     
-    jsonBody, _ := ioutil.ReadAll(jsonResp.Body)
+    jsonBody, _ := io.ReadAll(jsonResp.Body)
     fmt.Println("JSON POST 응답:", string(jsonBody[:300]), "...\n")
     
     // 3. 일반 텍스트 POST 요청
@@ -211,7 +211,7 @@ func main() {
     }
     defer textResp.Body.Close()
     
-    textBody, _ := ioutil.ReadAll(textResp.Body)
+    textBody, _ := io.ReadAll(textResp.Body)
     fmt.Println("텍스트 POST 응답:", string(textBody[:300]), "...\n")
     
     // 4. XML 데이터 POST 요청
@@ -237,7 +237,7 @@ func main() {
     }
     defer xmlResp.Body.Close()
     
-    xmlBody, _ := ioutil.ReadAll(xmlResp.Body)
+    xmlBody, _ := io.ReadAll(xmlResp.Body)
     fmt.Println("XML POST 응답:", string(xmlBody[:300]), "...")
 }
 ```
@@ -254,15 +254,15 @@ func main() {
 ---
 
 ## **4️⃣ 고급 HTTP 클라이언트 기능**
-**HTTP 클라이언트**를 더 효율적으로 사용하기 위한 고급 기능들이 있다.  
-✅ **쿠키 처리, 리다이렉션 제어, 프록시 설정 등을 구현할 수 있다.**  
+**HTTP 클라이언트**를 더 효율적으로 사용하기 위한 고급 기능들이 있습니다.  
+✅ **쿠키 처리, 리다이렉션 제어, 프록시 설정 등을 구현할 수 있습니다.**  
 
 ```go
 package main
 
 import (
     "fmt"
-    "io/ioutil"
+    "io"
     "net/http"
     "net/http/cookiejar"
     "net/url"
@@ -320,7 +320,7 @@ func main() {
     }
     
     // 응답 본문 읽기
-    body, err := ioutil.ReadAll(resp.Body)
+    body, err := io.ReadAll(resp.Body)
     if err != nil {
         fmt.Println("응답 읽기 오류:", err)
         return
@@ -346,13 +346,13 @@ func main() {
 - `http.Transport`를 사용하여 연결 풀링, 프록시, TLS 설정 등을 구성할 수 있습니다.
 - 동일한 서버에 여러 요청을 보낼 때는 `http.Client`를 재사용하는 것이 좋습니다.
 - `context.Context`를 사용하여 요청 취소와 타임아웃을 더 세밀하게 제어할 수 있습니다.
-- 프로덕션 환경에서는 적절한 오류 처리와 재시도 로직을 구현하는 것이 중요합니다.
+- 프로덕션 환경에서는 적절한 에러 처리와 재시도 로직을 구현하는 것이 중요합니다.
 
 ---
 
 ## **5️⃣ REST API 통신**
-Go로 **REST API**와 통신하는 방법을 알아보자.  
-✅ **JSON 데이터 처리와 API 클라이언트 구현 패턴을 익힐 수 있다.**  
+Go로 **REST API**와 통신하는 방법을 알아봅시다.  
+✅ **JSON 데이터 처리와 API 클라이언트 구현 패턴을 익힐 수 있습니다.**  
 
 ```go
 package main
@@ -360,7 +360,7 @@ package main
 import (
     "encoding/json"
     "fmt"
-    "io/ioutil"
+    "io"
     "net/http"
     "time"
 )
@@ -412,7 +412,7 @@ func (c *GitHubClient) GetRepository(owner, repo string) (*Repository, error) {
         return nil, fmt.Errorf("API 오류: %s", resp.Status)
     }
     
-    body, err := ioutil.ReadAll(resp.Body)
+    body, err := io.ReadAll(resp.Body)
     if err != nil {
         return nil, err
     }
@@ -452,4 +452,4 @@ func main() {
 - `json.Unmarshal()`로 JSON 데이터를 구조체로 변환합니다.
 - 대부분의 REST API는 JSON 형식을 사용합니다.
 - API 버전, 인증 토큰 등은 HTTP 헤더로 전달하는 것이 일반적입니다.
-- 실제 프로젝트에서는 오류 처리와 재시도 로직을 더 견고하게 구현해야 합니다.
+- 실제 프로젝트에서는 에러 처리와 재시도 로직을 더 견고하게 구현해야 합니다.

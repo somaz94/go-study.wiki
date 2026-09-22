@@ -84,7 +84,7 @@ if err == nil {
 ```
 
 ✅ **Tip:** 
-- Go의 시간 포맷팅은 2006년 1월 2일 15시 4분 5초(월화수목금토일)를 기준으로 한다.
+- Go의 시간 포맷팅은 2006년 1월 2일(월요일) 15시 4분 5초를 기준으로 한다.
 - 이 기준 시간은 1, 2, 3, 4, 5, 6, 7로 기억하기 쉽다 (2006-01-02 15:04:05).
 - `time.Parse`는 기본적으로 UTC 시간대를 사용하므로, 로컬 시간대를 사용하려면 `time.ParseInLocation`을 사용한다.
 
@@ -404,7 +404,6 @@ func slowFunction() int {
 
 // 함수 실행 시간 측정 헬퍼
 func timeTrack(fn func() int) int {
-    start
     start := time.Now()
     result := fn()
     elapsed := time.Since(start)
@@ -588,7 +587,7 @@ func main() {
 
 ✅ **Tip:** 
 - 시간 비교 시 `==` 연산자보다 `Equal()` 메서드를 사용하는 것이 안전하다.
-- 시간 파싱 시 항상 오류를 확인하고 처리해야 한다.
+- 시간 파싱 시 항상 에러를 확인하고 처리해야 한다.
 - `Round()`는 가장 가까운 값으로 반올림, `Truncate()`는 내림(버림)을 수행한다.
-- 시간 파싱 시 기본 시간대는 UTC이므로, 필요하면 `In()` 메서드로 변환해야 한다.
+- 시간 파싱 시 기본 시간대는 UTC이므로, 로컬 시각으로 해석하려면 `time.ParseInLocation`을 사용해야 한다.
 - 시간 계산 시 `time` 패키지의 상수(`time.Second`, `time.Minute` 등)를 활용하자.

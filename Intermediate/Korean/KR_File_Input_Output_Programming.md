@@ -3,8 +3,8 @@
 ---
 
 ## **1️⃣ 파일 입출력 프로그래밍**
-Go에서 **파일 입출력**을 처리하는 방법을 알아보자.  
-✅ **다양한 파일 형식(CSV, JSON, XML 등)을 읽고 쓰는 기능을 구현할 수 있다.**  
+Go에서 **파일 입출력**을 처리하는 방법을 알아봅시다.  
+✅ **다양한 파일 형식(CSV, JSON, XML 등)을 읽고 쓰는 기능을 구현할 수 있습니다.**  
 
 ```go
 package main
@@ -16,7 +16,6 @@ import (
     "encoding/xml"
     "fmt"
     "io"
-    "io/ioutil"
     "os"
     "path/filepath"
     "strings"
@@ -180,12 +179,12 @@ func readTextFile(filename string) {
 - 대용량 파일을 처리할 때는 버퍼링된 I/O를 사용하는 것이 효율적입니다.
 - 파일 열기/생성 후에는 `defer file.Close()`를 사용하여 자원을 해제하는 것이 좋습니다.
 - 파일 경로 조작에는 `path/filepath` 패키지를 사용합니다.
-- 디렉토리 탐색에는 `filepath.Walk()` 함수를 사용할 수 있습니다.
-- 임시 파일 생성에는 `ioutil.TempFile()` 함수를 사용할 수 있습니다.
+- 디렉터리 탐색에는 `filepath.Walk()` 함수를 사용할 수 있습니다.
+- 임시 파일 생성에는 `os.CreateTemp()` 함수를 사용할 수 있습니다.
 - 파일 존재 여부 확인은 `os.Stat()`과 `os.IsNotExist()` 함수를 조합하여 사용합니다.
 - 파일 권한 설정에는 `os.Chmod()` 함수를 사용합니다.
 - 파일 이름 변경/이동에는 `os.Rename()` 함수를 사용합니다.
 - 파일 삭제에는 `os.Remove()` 함수를 사용합니다.
-- 디렉토리 생성에는 `os.Mkdir()` 또는 `os.MkdirAll()` 함수를 사용합니다.
-- 파일 내용을 한 번에 읽으려면 `ioutil.ReadFile()` 함수를 사용합니다.
-- 파일 내용을 한 번에 쓰려면 `ioutil.WriteFile()` 함수를 사용합니다.
+- 디렉터리 생성에는 `os.Mkdir()` 또는 `os.MkdirAll()` 함수를 사용합니다.
+- 파일 내용을 한 번에 읽으려면 `os.ReadFile()` 함수를 사용합니다.
+- 파일 내용을 한 번에 쓰려면 `os.WriteFile()` 함수를 사용합니다.

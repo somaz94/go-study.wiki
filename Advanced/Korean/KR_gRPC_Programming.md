@@ -157,7 +157,7 @@ import (
 
 func main() {
     // gRPC 서버에 연결
-    conn, err := grpc.Dial("localhost:50051", grpc.WithTransportCredentials(insecure.NewCredentials()))
+    conn, err := grpc.NewClient("localhost:50051", grpc.WithTransportCredentials(insecure.NewCredentials()))
     if err != nil {
         log.Fatalf("연결 실패: %v", err)
     }
@@ -219,7 +219,7 @@ func callServerStreamingRPC(ctx context.Context, client pb.GreeterClient) {
 ```
 
 ✅ **Tip:** 
-- `grpc.Dial()`을 사용하여 서버에 연결한다.
+- `grpc.NewClient()`로 서버 연결을 생성한다.
 - 생성된 클라이언트 스텁을 사용하여 원격 메서드를 호출한다.
 - 컨텍스트를 사용하여 타임아웃 및 취소를 관리한다.
 - 스트리밍 RPC에서는 `Recv()`를 반복 호출하여 응답을 수신한다.
@@ -350,8 +350,8 @@ gRPC에서 인증 및 보안을 구현하는 방법을 알아보자.
 import (
     "crypto/tls"
     "crypto/x509"
-    "io/ioutil"
     "log"
+    "os"
     
     "google.golang.org/grpc"
     "google.golang.org/grpc/credentials"
@@ -385,7 +385,7 @@ func tlsServer() {
 func tlsClient() {
     // 서버 인증서 로드
     certPool := x509.NewCertPool()
-    serverCert, err := ioutil.ReadFile("server.crt")
+    serverCert, err := os.ReadFile("server.crt")
     if err != nil {
         log.Fatalf("서버 인증서 로드 실패: %v", err)
     }
@@ -410,7 +410,7 @@ func tlsClient() {
     creds := credentials.NewTLS(tlsConfig)
     
     // TLS 사용 연결 설정
-    conn, err := grpc.Dial("localhost:50051", grpc.WithTransportCredentials(creds))
+    conn, err := grpc.NewClient("localhost:50051", grpc.WithTransportCredentials(creds))
     if err != nil {
         log.Fatalf("연결 실패: %v", err)
     }
@@ -542,8 +542,8 @@ func authClient() {
 
 ---
 
-## **6️⃣ 오류 처리**  
-gRPC에서 오류를 처리하는 방법을 알아보자.
+## **6️⃣ 에러 처리**  
+gRPC에서 에러를 처리하는 방법을 알아보자.
 
 ```go
 import (
@@ -669,11 +669,11 @@ func handleDetailedError(err error) {
 ```
 
 ✅ **Tip:** 
-- gRPC는 표준화된 오류 코드 시스템을 제공한다.
-- `status` 패키지를 사용하여 오류를 생성하고 처리한다.
-- 오류에 세부 정보를 추가하여 더 자세한 정보를 제공할 수 있다.
-- 클라이언트는 `status.FromError()`를 사용하여 오류 코드와 메시지를 추출할 수 있다.
-- 적절한 오류 코드를 사용하여 의미 있는 오류 메시지를 제공하는 것이 중요하다.
+- gRPC는 표준화된 에러 코드 시스템을 제공한다.
+- `status` 패키지를 사용하여 에러를 생성하고 처리한다.
+- 에러에 세부 정보를 추가하여 더 자세한 정보를 제공할 수 있다.
+- 클라이언트는 `status.FromError()`를 사용하여 에러 코드와 메시지를 추출할 수 있다.
+- 적절한 에러 코드를 사용하여 의미 있는 에러 메시지를 제공하는 것이 중요하다.
 
 ---
 
@@ -686,6 +686,7 @@ import (
     "time"
     
     "google.golang.org/grpc"
+    "google.golang.org/grpc/credentials/insecure"
     "google.golang.org/grpc/keepalive"
 )
 
@@ -733,6 +734,9 @@ func optimizedServer() {
 func optimizedClient() {
     // 클라이언트 옵션 설정
     opts := []grpc.DialOption{
+        // 전송 보안 설정 (NewClient는 이 옵션이 없으면 에러를 반환한다)
+        grpc.WithTransportCredentials(insecure.NewCredentials()),
+
         // 초기 연결 윈도우 크기 설정
         grpc.WithInitialConnWindowSize(1 << 20), // 1MB
         
@@ -754,7 +758,7 @@ func optimizedClient() {
     }
     
     // 최적화된 옵션으로 연결 설정
-    conn, err := grpc.Dial("localhost:50051", opts...)
+    conn, err := grpc.NewClient("localhost:50051", opts...)
     if err != nil {
         log.Fatalf("연결 실패: %v", err)
     }
@@ -767,7 +771,7 @@ func optimizedClient() {
 // 벤치마크 함수
 func benchmarkGRPC() {
     // 클라이언트 생성
-    conn, err := grpc.Dial("localhost:50051", grpc.WithInsecure())
+    conn, err := grpc.NewClient("localhost:50051", grpc.WithTransportCredentials(insecure.NewCredentials()))
     if err != nil {
         log.Fatalf("연결 실패: %v", err)
     }
@@ -823,5 +827,5 @@ func benchmarkGRPC() {
 - 윈도우 크기와 메시지 크기를 조정하여 처리량을 최적화할 수 있다.
 - 연결 유지(keepalive) 설정을 통해 장기 연결의 안정성을 향상시킬 수 있다.
 - 동시 스트림 수를 제한하여 서버 리소스를 보호할 수 있다.
-- 프로토콜 버퍼 메시지를 최적화하여 직렬화/역직렬화 성능을 향상시킬 수 있다.
+- Protocol Buffers 메시지를 최적화하여 직렬화/역직렬화 성능을 향상시킬 수 있다.
 - 벤치마크를 통해 성능을 측정하고 최적화 효과를 확인할 수 있다.

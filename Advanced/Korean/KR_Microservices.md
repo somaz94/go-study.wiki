@@ -313,7 +313,7 @@ func main() {
 - API 게이트웨이는 요청 라우팅, 인증, 로드 밸런싱, 속도 제한 등의 기능을 제공한다.
 - 리버스 프록시를 사용하여 클라이언트 요청을 적절한 마이크로서비스로 전달한다.
 - 서비스 디스커버리와 함께 사용하면 동적으로 서비스를 등록하고 발견할 수 있다.
-- 오류 처리와 재시도 메커니즘을 구현하여 시스템 안정성을 높일 수 있다.
+- 에러 처리와 재시도 메커니즘을 구현하여 시스템 안정성을 높일 수 있다.
 - API 게이트웨이 자체가 단일 장애 지점이 될 수 있으므로 고가용성 설계가 필요하다.
 
 ---
@@ -662,7 +662,7 @@ func (cb *CircuitBreaker) Execute(fn func() error) error {
         
         if (cb.state == StateClosed && cb.failureCount >= cb.config.FailureThreshold) ||
            (cb.state == StateHalfOpen) {
-            // 실패 임계값 초과 또는 반열림 상태에서 실패, 열림 상태로 전환
+            // 실패 횟수가 임계값에 도달했거나 반열림 상태에서 실패, 열림 상태로 전환
             cb.state = StateOpen
             cb.lastStateChange = time.Now()
             log.Printf("[%s] 서킷 브레이커: -> 열림", cb.name)
@@ -675,7 +675,7 @@ func (cb *CircuitBreaker) Execute(fn func() error) error {
         log.Printf("[%s] 서킷 브레이커: 성공 (count: %d)", cb.name, cb.successCount)
         
         if cb.state == StateHalfOpen && cb.successCount >= cb.config.SuccessThreshold {
-            // 성공 임계값 초과, 닫힘 상태로 전환
+            // 성공 횟수가 임계값에 도달, 닫힘 상태로 전환
             cb.state = StateClosed
             cb.lastStateChange = time.Now()
             log.Printf("[%s] 서킷 브레이커: 반열림 -> 닫힘", cb.name)
@@ -763,9 +763,9 @@ func main() {
 ✅ **Tip:** 
 - 서킷 브레이커는 장애 전파를 방지하고 시스템 안정성을 향상시킨다.
 - 세 가지 상태(닫힘, 열림, 반열림)를 통해 장애 복구를 관리한다.
-- 실패 임계값을 초과하면 서킷이 열리고 모든 요청이 즉시 실패한다.
-- 타임아웃 후 반열림 상태에서 일부 요청을 허용하여 서비스 복구 여부를 테스트한다.
-- 실제 환경에서는 Hystrix, resilience4j 등의 라이브러리를 사용하는 것이 좋다.
+- 실패 횟수가 임계값에 도달하면 서킷이 열리고 모든 요청이 즉시 실패한다.
+- 타임아웃 후 반열림 상태에서 요청을 다시 통과시켜 서비스 복구 여부를 테스트한다. 이 예제는 반열림 상태의 요청을 모두 통과시키지만, 실제 구현은 보통 시험 요청 수를 제한한다.
+- 실제 환경에서는 `sony/gobreaker` 등의 Go 라이브러리를 사용하는 것이 좋다.
 
 ---
 

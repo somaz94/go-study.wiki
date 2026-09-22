@@ -3,8 +3,8 @@
 ---
 
 ## **1️⃣ JSON 처리**
-Go에서 **JSON(JavaScript Object Notation)** 데이터를 다루는 방법을 알아보자.  
-✅ **`encoding/json` 패키지를 사용하여 JSON 인코딩 및 디코딩을 쉽게 처리할 수 있다.**  
+Go에서 **JSON(JavaScript Object Notation)** 데이터를 다루는 방법을 알아봅시다.  
+✅ **`encoding/json` 패키지를 사용하여 JSON 인코딩 및 디코딩을 쉽게 처리할 수 있습니다.**  
 
 ```go
 package main
@@ -172,7 +172,7 @@ func main() {
 - `json.Unmarshal()`은 JSON 데이터를 Go 구조체로 변환합니다.
 - `map[string]interface{}`를 사용하여 구조를 모르는 JSON을 동적으로 처리할 수 있습니다.
 - `json.NewEncoder()`와 `json.NewDecoder()`는 스트림 기반 JSON 처리에 유용합니다.
-- 포인터 필드(`*Address`)는 nil일 경우 JSON에서 생략됩니다.
+- 포인터 필드(`*Address`)에 `omitempty`를 붙이면 nil일 때 JSON에서 생략됩니다.
 - 중첩된 구조체, 배열, 맵 등 복잡한 데이터 구조도 자동으로 처리됩니다.
 - 타입 단언(type assertion)을 사용할 때는 패닉 방지를 위해 주의해야 합니다.
 - 대용량 JSON 처리 시 스트림 기반 API를 사용하면 메모리 효율성이 높아집니다.

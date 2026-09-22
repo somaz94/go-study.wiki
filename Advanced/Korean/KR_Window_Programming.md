@@ -4,15 +4,14 @@
 ---
 
 ## **1️⃣ Windows 서비스 프로그래밍**
-Go에서 **Windows 서비스**를 개발하는 방법을 알아보자.  
-✅ **`golang.org/x/sys/windows/svc` 패키지를 사용하여 Windows 서비스를 구현할 수 있다.**  
+Go에서 **Windows 서비스**를 개발하는 방법을 알아봅시다.  
+✅ **`golang.org/x/sys/windows/svc` 패키지를 사용하여 Windows 서비스를 구현할 수 있습니다.**  
 
 ```go
 package main
 
 import (
     "fmt"
-    "io/ioutil"
     "log"
     "os"
     "path/filepath"
@@ -129,7 +128,7 @@ func (s *myService) performTask(t time.Time) {
     statusFile := filepath.Join(os.Getenv("PROGRAMDATA"), "GoSampleService", "status.txt")
     content := fmt.Sprintf("마지막 실행 시간: %s\n서비스 상태: 정상\n", t.Format("2006-01-02 15:04:05"))
     
-    err := ioutil.WriteFile(statusFile, []byte(content), 0644)
+    err := os.WriteFile(statusFile, []byte(content), 0644)
     if err != nil {
         s.logger.Printf("상태 파일 작성 실패: %v", err)
     }

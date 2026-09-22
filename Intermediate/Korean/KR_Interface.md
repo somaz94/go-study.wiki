@@ -220,7 +220,7 @@ func main() {
     if ok {
         fmt.Println("정수 값:", n)
     } else {
-        fmt.Println("타입 변환 실패!")
+        fmt.Println("타입 단언 실패!")
         fmt.Printf("n의 제로값: %d\n", n)  // n은 int의 제로값인 0
     }
 
@@ -239,7 +239,7 @@ func main() {
 ```go
 var i interface{} = "Hello"
 
-// 각 타입 변환 실패 시의 제로값
+// 각 타입 단언 실패 시의 제로값
 intVal, ok := i.(int)       // 0
 strVal, ok := i.(string)    // ""
 boolVal, ok := i.(bool)     // false
@@ -248,30 +248,30 @@ var ptr *int
 ptrVal, ok := i.(*int)      // nil
 ```
 
-### 4. 다양한 타입 변환 예시
+### 4. 다양한 타입 단언 예시
 ```go
 var j interface{} = 123.45
 
-// float64로 변환 시도 (성공)
+// float64로 단언 시도 (성공)
 if f, ok := j.(float64); ok {
     fmt.Printf("float64 값: %.2f\n", f)
 }
 
-// int로 변환 시도 (실패)
+// int로 단언 시도 (실패)
 if n, ok := j.(int); ok {
     fmt.Printf("int 값: %d\n", n)
 } else {
-    fmt.Printf("타입 변환 실패! (값: %d, 실제 타입: %T)\n", n, j)
+    fmt.Printf("타입 단언 실패! (값: %d, 실제 타입: %T)\n", n, j)
 }
 ```
 
 ✅ **에러 발생 케이스:**
 1. **패닉이 발생하는 경우**:
-   - ok 변수 없이 직접 변환 시도 시
+   - ok 변수 없이 직접 단언 시도 시
    - 런타임 에러 메시지: `panic: interface conversion: interface {} is [실제 타입], not [변환하려는 타입]`
 
 2. **제로값이 반환되는 경우**:
-   - 변환 실패 시 해당 타입의 제로값 반환
+   - 단언 실패 시 해당 타입의 제로값 반환
    - int → 0
    - string → ""
    - bool → false
@@ -280,17 +280,17 @@ if n, ok := j.(int); ok {
 3. **타입 불일치 예시**:
    ```go
    var i interface{} = 42.5
-   n, ok := i.(int)      // 실패: float64를 int로 변환 불가
-   f, ok := i.(float32)  // 실패: float64를 float32로 변환 불가
+   n, ok := i.(int)      // 실패: 실제 타입이 float64라 int로 단언 불가
+   f, ok := i.(float32)  // 실패: 실제 타입이 float64라 float32로 단언 불가
    d, ok := i.(float64)  // 성공: i는 실제로 float64 타입
    ```
 
 ✅ **안전한 Type Assertion을 위한 Tip:**
-1. 항상 `ok` 변수를 사용하여 변환 성공 여부 확인
-2. 변환 실패 시의 제로값 처리 로직 구현
+1. 항상 `ok` 변수를 사용하여 단언 성공 여부 확인
+2. 단언 실패 시의 제로값 처리 로직 구현
 3. 필요한 경우 `recover()`를 사용하여 패닉 처리
 4. 가능하면 Type Switch 사용 고려 (여러 타입 처리 시)
-5. 타입 변환 전에 `reflect.TypeOf()`로 실제 타입 확인 가능
+5. 타입 단언 전에 `reflect.TypeOf()`로 실제 타입 확인 가능
 
 ---
 

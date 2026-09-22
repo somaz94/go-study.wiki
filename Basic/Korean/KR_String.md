@@ -140,7 +140,7 @@ if len(matches) > 0 {
 wordRegex := regexp.MustCompile(`\w+`)
 text := "Go 언어는 2009년에 만들어졌습니다."
 words := wordRegex.FindAllString(text, -1)
-fmt.Println(words)  // [Go 언어는 2009 에 만들어졌습니다]
+fmt.Println(words)  // [Go 2009] (RE2의 \w는 ASCII 문자만 매치)
 
 // 문자열 치환
 result := phoneRegex.ReplaceAllString(str, "($1) $2-$3")

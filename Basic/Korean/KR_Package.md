@@ -20,7 +20,7 @@ func main() {
 
 ✅ **Tip:**
 - 모든 Go 파일은 반드시 패키지 선언으로 시작해야 함.
-- 같은 디렉토리 내의 모든 Go 파일은 동일한 패키지명을 사용해야 함.
+- 같은 디렉터리 내의 모든 Go 파일은 동일한 패키지명을 사용해야 함.
 
 ---
 
@@ -66,8 +66,8 @@ func main() {
 ```
 
 ✅ **Tip:**
-- Go 컴파일러는 `GOROOT` 와 `GOPATH` 환경변수를 검색하여 패키지를 찾음.
-- 표준 패키지는 `GOROOT` 에서, 사용자/외부 패키지는 `GOPATH` 에서 찾음.
+- Go 컴파일러는 패키지 종류에 따라 찾는 위치가 다름.
+- 표준 패키지는 `GOROOT`에서, 외부 패키지는 `go.mod`에 적힌 모듈을 모듈 캐시에서 찾음.
 - 사용하지 않는 패키지를 import하면 컴파일 에러 발생.
 
 ---
@@ -94,7 +94,10 @@ package math
 
 // Max - 외부 패키지에서 사용 가능 (Public)
 func Max(a, b int) int {
-    return max(a, b)  // 내부 함수 호출
+    if min(a, b) == a {  // 내부 함수 min 호출
+        return b
+    }
+    return a
 }
 
 // min - 같은 패키지 내에서만 사용 가능 (Private)
@@ -154,10 +157,10 @@ func main() {
    - 실험적 기능
    - 임시 솔루션
 
-3. **보안 관련 기능**
-   - 인증 처리 로직
-   - 암호화 관련 함수
-   - 민감한 데이터 처리
+3. **불변 조건을 지켜야 하는 상태**
+   - 외부에서 직접 바꾸면 안 되는 필드와 변수 (메서드로만 변경)
+   - 초기화 순서가 중요한 내부 상태
+   - 참고: 소문자 식별자는 컴파일 시점의 가시성 규칙일 뿐 보안 경계가 아님
 
 ✅ **주요 특징:**
 1. **패키지 레벨 Scope**
@@ -266,7 +269,7 @@ func GetUser(id int) string {
 import (
     "database/sql"                        // 표준 SQL 인터페이스
     mysql "github.com/go-sql-driver/mysql"    // MySQL 드라이버를 'mysql'로 alias
-    postgres "github.com/lib/pq"              // PostgreSQL 드라이버를 'postgres'로 alias
+    _ "github.com/lib/pq"                     // PostgreSQL 드라이버 등록 (blank import)
 )
 
 func main() {
@@ -322,20 +325,22 @@ func main() {
 
 3. **코드 명확성**
    ```go
-   // alias 없이 사용 시 (혼란스러울 수 있음)
-   config1 := pq.Config{}
-   config2 := mysql.Config{}
+   // crypto/rand와 math/rand는 패키지 이름이 둘 다 rand라 alias로 구분
+   import (
+       crand "crypto/rand"
+       mrand "math/rand"
+   )
 
-   // alias 사용 시 (더 명확함)
-   postgresConfig := postgres.Config{}
-   mysqlConfig := mysql.Config{}
+   buf := make([]byte, 16)
+   crand.Read(buf)       // 보안용 난수
+   n := mrand.Intn(100)  // 일반 난수
    ```
 
 4. **패키지 버전 관리**
    ```go
    import (
-       mysqlv1 "github.com/go-sql-driver/mysql/v1"
-       mysqlv2 "github.com/go-sql-driver/mysql/v2"
+       yamlv2 "gopkg.in/yaml.v2"
+       yamlv3 "gopkg.in/yaml.v3"
    )
    ```
 
@@ -362,7 +367,7 @@ func main() {
 
 ## **6️⃣ 사용자 정의 패키지 생성**
 개발자는 **사용자 정의 패키지**를 만들어 코드를 모듈화하고 재사용할 수 있다.  
-✅ **일반적으로 하나의 디렉토리에 같은 패키지명을 가진 여러 .go 파일로 구성된다.**  
+✅ **일반적으로 하나의 디렉터리에 같은 패키지명을 가진 여러 .go 파일로 구성된다.**  
 
 ### **🔹 패키지 구조 예시**
 ```
@@ -432,7 +437,7 @@ func main() {
 
 ✅ **Tip:**
 - Go 모듈을 사용하는 경우 `go.mod` 파일에 모듈 경로가 정의되어야 함.
-- 패키지 이름은 일반적으로 디렉토리 이름과 동일하게 설정.
+- 패키지 이름은 일반적으로 디렉터리 이름과 동일하게 설정.
 - 하나의 패키지에 여러 `.go` 파일이 있을 수 있으며, 모두 같은 패키지명을 사용.
 - 패키지 내 모든 파일은 서로의 식별자(private 포함)에 접근 가능.
 
@@ -497,7 +502,7 @@ package main
 import (
     "encoding/json"  // JSON 처리
     "fmt"           // 포맷팅된 I/O
-    "io/ioutil"     // I/O 유틸리티
+    "io"            // I/O 기본 인터페이스
     "net/http"      // HTTP 클라이언트/서버
     "os"            // OS 기능 인터페이스
     "strings"       // 문자열 조작
@@ -519,7 +524,7 @@ func main() {
     defer resp.Body.Close()
     
     // 응답 본문 읽기
-    body, err := ioutil.ReadAll(resp.Body)
+    body, err := io.ReadAll(resp.Body)
     if err != nil {
         fmt.Println("응답 읽기 오류:", err)
         os.Exit(1)

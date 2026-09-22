@@ -3,17 +3,17 @@
 ---
 
 ## **1️⃣ HTTP 서버 프로그래밍**
-Go에서 **HTTP 서버**를 구현하는 방법을 알아보자.  
-✅ **`net/http` 패키지를 사용하여 간단하게 웹 서버를 구축할 수 있다.**  
+Go에서 **HTTP 서버**를 구현하는 방법을 알아봅시다.  
+✅ **`net/http` 패키지를 사용하여 간단하게 웹 서버를 구축할 수 있습니다.**  
 
 ```go
 package main
 
 import (
     "fmt"
-    "io/ioutil"
     "log"
     "net/http"
+    "os"
     "path/filepath"
     "time"
 )
@@ -93,7 +93,7 @@ type staticHandler struct {
 
 func (h *staticHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
     localPath := "wwwroot" + r.URL.Path[len("/static"):]
-    content, err := ioutil.ReadFile(localPath)
+    content, err := os.ReadFile(localPath)
     if err != nil {
         w.WriteHeader(http.StatusNotFound)
         fmt.Fprintf(w, "404 - 파일을 찾을 수 없습니다: %s", r.URL.Path)
@@ -157,7 +157,7 @@ func authMiddleware(next http.Handler) http.Handler {
 ✅ **Tip:**
 - `http.HandleFunc()`는 URL 패턴과 핸들러 함수를 연결합니다.
 - `http.Handle()`은 URL 패턴과 `http.Handler` 인터페이스를 구현한 객체를 연결합니다.
-- `http.Handler` 인터페이스는 `ServeHTTP(ResponseWriter, *Request)` 메서드를 구현해야 합니다.
+- `http.Handler` 인터페이스를 구현하려면 `ServeHTTP(ResponseWriter, *Request)` 메서드가 있어야 합니다.
 - `http.FileServer()`는 정적 파일을 쉽게 제공할 수 있는 내장 핸들러입니다.
 - `http.StripPrefix()`를 사용하여 URL 경로에서 접두사를 제거할 수 있습니다.
 - `http.ResponseWriter`를 통해 HTTP 응답 헤더와 본문을 작성합니다.
