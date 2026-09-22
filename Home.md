@@ -1,6 +1,6 @@
 # Go Study
 
-Welcome to the Go Study Wiki. This Wiki serves as a central repository for technical documentation in both Korean and English.
+Welcome to the Go Study Wiki. This Wiki serves as a central repository for technical documentation. Documentation is currently in Korean; an English version is planned.
 
 <br/>
 
@@ -91,6 +91,7 @@ Welcome to the Go Study Wiki. This Wiki serves as a central repository for techn
 - [KR_Code_Generation](https://github.com/somaz94/go-study/wiki/KR_Code_Generation) - 코드 생성
 - [KR_Reflection_Programming](https://github.com/somaz94/go-study/wiki/KR_Reflection_Programming) - 리플렉션
 - [KR_Cgo_Programming](https://github.com/somaz94/go-study/wiki/KR_Cgo_Programming) - CGo
+- [KR_Window_Programming](https://github.com/somaz94/go-study/wiki/KR_Window_Programming) - Windows 서비스
 
 #### 5. 분산 시스템과 마이크로서비스
 - [KR_Microservices](https://github.com/somaz94/go-study/wiki/KR_Microservices) - 마이크로서비스
